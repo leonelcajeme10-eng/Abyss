@@ -1,0 +1,47 @@
+{
+  "id": "b3f1c2e4-7a1d-4c2e-9f3b-2d6e8a1c5f70",
+  "title": "Internet mysteries",
+  "description": "From well-known facts to the darkest corners",
+  "createdAt": "2026-12-01T18:30:00",
+  "updatedAt": "2026-12-01T19:05:00",
+  "levels": [
+    {
+      "id": "a1c2d3e4-1111-4a2b-8c3d-000000000001",
+      "name": "Surface",
+      "depth": 1,
+      "points": [
+        {
+          "id": "c9d8e7f6-2222-4b3c-9d4e-000000000001",
+          "title": "Rickroll",
+          "description": "A prank that tricks people into opening a famous music video.",
+          "imagePath": null,
+          "x": 0.25,
+          "y": 0.5
+        },
+        {
+          "id": "c9d8e7f6-2222-4b3c-9d4e-000000000002",
+          "title": "Dancing baby",
+          "description": "One of the first viral videos, from 1996.",
+          "imagePath": null,
+          "x": 0.7,
+          "y": 0.4
+        }
+      ]
+    },
+    {
+      "id": "a1c2d3e4-1111-4a2b-8c3d-000000000002",
+      "name": "Deep web",
+      "depth": 2,
+      "points": [
+        {
+          "id": "c9d8e7f6-2222-4b3c-9d4e-000000000003",
+          "title": "Cicada 3301",
+          "description": "A series of online puzzles whose creators were never identified.",
+          "imagePath": "/api/images/b3f1c2e4-7a1d-4c2e-9f3b-2d6e8a1c5f70/c9d8e7f6-2222-4b3c-9d4e-000000000003.png",
+          "x": 0.5,
+          "y": 0.6
+        }
+      ]
+    }
+  ]
+}
