@@ -35,4 +35,15 @@ public class IcebergManagerTest {
         icebergManager.delete(created.getId());
         assertNull(icebergManager.getById(created.getId()));
     }
+
+    @Test
+    public void saveDirtyTest() throws IOException {
+        IcebergRepository repository = new IcebergRepository(tempDir, new ObjectMapper());
+        IcebergManager icebergManager = new IcebergManager(repository);
+        icebergManager.create("Movies", "Film trivia");
+
+        icebergManager.saveDirty();
+
+        assertEquals(1, repository.loadAll().size());
+    }
 }
