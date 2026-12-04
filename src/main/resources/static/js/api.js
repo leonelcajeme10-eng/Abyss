@@ -1,3 +1,9 @@
+// Interruptor para borrar. Por ahora está apagado (false):
+// los botones "Borrar" se ven grises y no hacen nada.
+// Cámbialo a true para volver a poder borrar.
+const DELETE_ENABLED = true;
+const DELETE_OFF_TEXT = 'Borrar está desactivado por ahora';
+
 // Envía una petición y revisa si salió bien
 async function request(url, options) {
     const response = await fetch(url, options);
@@ -48,6 +54,19 @@ const api = {
             body: JSON.stringify(body)
         });
         return response.json();
+    },
+
+    // Sube una imagen y responde con su ruta, por ejemplo "/api/images/..."
+    async uploadImage(icebergId, file) {
+        const form = new FormData();
+        form.append('file', file);
+
+        const response = await request(`/api/icebergs/${encodeURIComponent(icebergId)}/images`, {
+            method: 'POST',
+            body: form
+        });
+        const data = await response.json();
+        return data.path;
     },
 
     async deleteIceberg(id) {

@@ -280,3 +280,110 @@
         scale: 1;
     }
 }
+
+/* ---------- Imágenes ---------- */
+
+/* Más hondo = imagen más apagada y azulada */
+.porthole img,
+.point-thumb {
+    filter:
+        saturate(calc(1 - 0.6 * var(--depth)))
+        brightness(calc(1 - 0.4 * var(--depth)))
+        contrast(calc(1 + 0.15 * var(--depth)));
+}
+
+.level-heading {
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+}
+
+.level-names {
+    min-width: 0;
+}
+
+/* Marco de vidrio: la imagen conserva su forma, vertical u horizontal */
+.porthole {
+    position: relative;
+    flex: none;
+    width: clamp(110px, 14vw, 170px);
+    padding: 0;
+    border: 4px solid rgba(216, 246, 255, calc(0.7 - 0.35 * var(--depth)));
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--abyss);
+    cursor: pointer;
+    box-shadow:
+        0 10px 30px rgba(0, 8, 14, 0.55),
+        0 0 0 2px rgba(2, 11, 18, 0.5);
+    animation: point-float calc(7s + 4s * var(--depth)) ease-in-out infinite;
+    transition: scale 0.4s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.porthole:hover {
+    scale: 1.06;
+}
+
+.porthole:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+.porthole img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 230px;
+    object-fit: cover;
+    object-position: center top; /* si hay que recortar, se queda la parte de arriba (las caras) */
+}
+
+/* Agua del color del nivel encima de la foto */
+.porthole::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(var(--color-top), var(--color-bottom));
+    opacity: calc(0.12 + 0.45 * var(--depth));
+    pointer-events: none;
+}
+
+/* Reflejo del vidrio y sombra del marco */
+.porthole::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), transparent 40%);
+    box-shadow: inset 0 0 18px rgba(0, 8, 14, 0.75);
+    pointer-events: none;
+}
+
+/* Miniatura dentro del nombre del punto */
+.point-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.point-label:has(.point-thumb) {
+    padding-left: 6px;
+    border-radius: 14px;
+}
+
+.point-thumb {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 8px;
+    object-fit: cover;
+    object-position: center top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .porthole {
+        animation: none;
+        transition: none;
+    }
+}

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aprende Abyss</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&family=IM+Fell+English&family=Special+Elite&family=Grenze+Gotisch:wght@700&family=Eater&family=Rubik+Distressed&family=Nosifer&display=swap">
 <style>
 /* VOICE everyday: una guía para aprender, tranquila y clara
    IDEA el propio iceberg de Abyss: cada tema es un nivel y la página se oscurece al bajar
@@ -45,7 +45,7 @@ pre{position:relative;margin:0 0 14px;padding:16px;padding-top:40px;background:v
 .tip{display:block;width:min(300px,46%);height:110px;margin:0 auto -1px}
 .layers{position:relative;list-style:none;margin:0;padding:0}
 .layers svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.layers li{position:relative;display:flex;justify-content:center;align-items:center;height:46px;border-top:1px solid rgba(255,255,255,.18)}
+.layers li{position:relative;display:flex;justify-content:center;align-items:center;height:40px;border-top:1px solid rgba(255,255,255,.18)}
 .layers a{position:relative;padding:6px 16px;border-radius:999px;background:rgba(2,16,24,.72);border:1px solid rgba(255,255,255,.35);color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
 .layers a:hover{transform:scale(1.07)}
 .layers small{position:absolute;left:max(5vw,16px);font-size:13px;color:rgba(238,250,255,.8)}
@@ -104,6 +104,34 @@ details{border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin
 summary{cursor:pointer;font-weight:600}
 details p{margin:10px 0 0}
 footer{padding:28px max(5vw,16px) 48px;color:var(--soft);font-size:14px;text-align:center}
+/* --- Tarjetas de hielo --- */
+.mini{position:relative;height:230px;border-radius:22px;background:repeating-linear-gradient(115deg,#4d9db5 0 26px,#1f6580 26px 52px);display:grid;place-items:center}
+.icecard{width:min(260px,80%);height:190px;padding:84px 18px 16px;color:#eefaff;background:linear-gradient(rgba(216,246,255,.75) 0 30%,rgba(77,157,181,.6) 30%,var(--sink-color));transition:clip-path .5s cubic-bezier(.34,1.56,.64,1)}
+.icecard.cut{clip-path:polygon(50% 0,63% 14%,72% 10%,86% 30%,100% 30%,100% 100%,0 100%,0 30%,18% 30%,30% 12%,40% 18%)}
+.icecard b{display:block;font:600 1.4rem/1.1 'Cormorant Garamond',serif}
+.icecard small{color:#c3dde6}
+/* --- Letras de miedo --- */
+.fearstage{border-radius:22px;padding:22px;min-height:200px;border:1px solid var(--line);transition:background .4s}
+.fearstage .ft{font:600 2.4rem/1.1 'Cormorant Garamond',serif;margin:6px 0 16px;color:#eefaff;overflow-wrap:anywhere}
+.fearstage .fp{display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);font:600 15px Inter,sans-serif;margin:0 6px 6px 0}
+.fearstage small{font:13px 'JetBrains Mono',monospace;color:var(--soft)}
+[data-f="1"] .ft{font-family:'IM Fell English',serif;font-weight:400}
+[data-f="2"] .ft{font-family:'Grenze Gotisch',serif;font-weight:700;text-shadow:0 0 14px #000}
+[data-f="3"] .ft{font-family:'Eater',serif;font-weight:400;text-shadow:0 0 18px rgba(127,155,122,.5),0 2px 3px #000;animation:flick 7s steps(1) infinite}
+[data-f="4"] .ft{font-family:'Nosifer',serif;font-weight:400;font-size:1.7rem;color:#ead6d6;text-shadow:0 0 16px rgba(163,58,58,.8);animation:flick 5s steps(1) infinite}
+[data-f="1"] .fp,[data-f="2"] .fp{font-family:'Special Elite',monospace;font-weight:400}
+[data-f="3"] .fp,[data-f="4"] .fp{font-family:'Rubik Distressed',monospace;font-weight:400}
+@keyframes flick{0%,100%{opacity:1}90%{opacity:.35}91%{opacity:1}93%{opacity:.6}94%{opacity:1}}
+/* --- Borrar con aviso --- */
+.fake-dialog{width:min(420px,calc(100% - 32px));padding:26px;border:1px solid var(--line);border-radius:22px;background:#061f2e;color:var(--ink)}
+.fake-dialog::backdrop{background:rgba(0,2,4,.7)}
+.fake-dialog h4{margin:0 0 10px;font:600 1.8rem/1.1 'Cormorant Garamond',serif}
+.fake-dialog p{color:var(--soft)}
+.redbox{padding:10px 14px;border:1px solid rgba(255,120,120,.45);border-radius:12px;background:rgba(160,40,40,.25);color:#ffc9c9;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
+.btn.red{background:linear-gradient(#ffb3b3,#d96060)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.result{margin-top:12px;font:14px 'JetBrains Mono',monospace;color:var(--ice);min-height:1.6em}
 @media(max-width:860px){.two,.loads{grid-template-columns:minmax(0,1fr)}.files{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);text-align:left}.layers small{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -114,7 +142,7 @@ footer{padding:28px max(5vw,16px) 48px;color:var(--soft);font-size:14px;text-ali
 <header class="band hero">
   <div class="wrap">
     <h1>Cómo está hecho Abyss</h1>
-    <p class="lead">Abyss tiene 2 páginas, 7 archivos de estilo y 7 de código. Esta guía baja por ellos como por un iceberg: arriba lo básico y abajo lo más difícil. Puedes mover y probar cada ejemplo.</p>
+    <p class="lead">Abyss tiene 2 páginas, 8 archivos de estilo y 8 de código. Esta guía baja por ellos como por un iceberg: arriba lo básico y abajo lo más difícil. Puedes mover y probar cada ejemplo.</p>
   </div>
   <div class="berg" aria-label="Índice en forma de iceberg">
     <svg class="tip" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,60 14,34 30,40 46,2 60,20 72,14 88,42 100,60" fill="#eef9fc"/><polygon points="46,2 60,20 58,60 40,60" fill="#fff"/><polygon points="72,14 88,42 100,60 78,60" fill="#b4d6e2"/><polygon points="0,60 14,34 40,60" fill="#bddce6"/></svg>
@@ -204,6 +232,33 @@ icebergs.forEach((iceberg) =&gt; {
   </div>
 </section>
 
+<section class="band" id="tarjetas">
+  <div class="wrap two">
+    <div>
+      <h2>Las tarjetas son icebergs gracias a <code>clip-path</code></h2>
+      <p>Cada tarjeta del inicio es una caja normal. <code>clip-path</code> la recorta con un polígono: una lista de puntos en porcentajes. Lo que queda fuera del polígono no se dibuja.</p>
+      <p>Además, entre más niveles tiene un iceberg, más oscura es la parte de abajo. <code>app.js</code> calcula un número de 0 a 1 y lo guarda en <code>--sink</code>. El CSS lo usa para mezclar los colores con <code>color-mix</code>.</p>
+      <pre><code>// app.js: 8 niveles o más = lo más oscuro
+card.style.setProperty('--sink',
+    Math.min(iceberg.levels.length / 8, 1));
+
+/* home.css, versión corta */
+.card {
+    clip-path: polygon(50% 0, 63% 14%, 86% 30%,
+                       100% 30%, 100% 100%, 0 100%,
+                       0 30%, 30% 12%);
+}</code></pre>
+    </div>
+    <div class="demo">
+      <div class="mini"><div class="icecard cut" id="icecard"><b>Mi iceberg</b><small id="ic-info"></small></div></div>
+      <div class="panel" style="margin-top:14px">
+        <label>Niveles <span class="out" id="o-lv"></span><input type="range" id="ic-lv" min="0" max="10" step="1" value="3"></label>
+        <label class="check"><input type="checkbox" id="ic-cut" checked> Recortar con clip-path</label>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="vidrio" style="background:#0d3a50">
   <div class="wrap two">
     <div>
@@ -245,6 +300,40 @@ icebergs.forEach((iceberg) =&gt; {
       <p class="note">Por ejemplo, con 0.5: <code>place</code> es 2.5. Toma el color 2 y el 3 y los mezcla mitad y mitad.</p>
     </div>
     <div class="bands" id="bands" aria-label="Colores de los niveles"></div>
+  </div>
+</section>
+
+<section class="band" id="letras">
+  <div class="wrap two">
+    <div>
+      <h2>Las letras dan más miedo entre más bajas</h2>
+      <p><code>iceberg.js</code> le pone a cada nivel un número de miedo, de 0 a 4, con un atributo <code>data-fear</code>. El CSS busca ese atributo y cambia la letra. El último nivel siempre es el 4.</p>
+      <pre><code>// iceberg.js
+function fearLevel(depth, isLast) {
+    if (isLast) {
+        return 4;
+    }
+    return Math.min(3, Math.floor(depth * 5));
+}
+section.dataset.fear = fearLevel(depth, esElUltimo);
+
+/* fear.css: el número decide la letra */
+[data-fear="3"] h2 {
+    font-family: 'Eater', Georgia, serif;
+}</code></pre>
+      <p class="note">Las letras vienen de <b>Google Fonts</b>. El <code>&lt;link&gt;</code> de <code>iceberg.html</code> las descarga, y <code>fear.css</code> va al final para ganarle a los otros estilos.</p>
+    </div>
+    <div class="demo">
+      <div class="fearstage" id="fearstage" data-f="0">
+        <small id="f-info"></small>
+        <div class="ft">mario</div>
+        <span class="fp">nier replicant</span><span class="fp">tokyo ghoul</span>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <label>Nivel (de 7) <span class="out" id="o-fl"></span><input type="range" id="f-lv" min="1" max="7" step="1" value="5"></label>
+      </div>
+      <table class="stack" style="margin-top:14px"><thead><tr><th>Miedo</th><th>Títulos</th><th>Puntos</th></tr></thead><tbody id="fears"></tbody></table>
+    </div>
   </div>
 </section>
 
@@ -329,6 +418,135 @@ saveChange((copy) =&gt; {
   </div>
 </section>
 
+<section class="band" id="imagenes">
+  <div class="wrap">
+    <h2>Una imagen viaja en un sobre: <code>FormData</code></h2>
+    <p class="lead">Cada nivel y cada punto puede tener una imagen. Una imagen no es texto, así que no va en el JSON: se sube aparte y el iceberg solo guarda su ruta en <code>imagePath</code>.</p>
+    <div class="route" id="route-image"></div>
+    <div class="two">
+      <div>
+        <p><b>Achicar primero:</b> una foto del celular puede pesar 5 MB. <code>shrinkImage</code> la dibuja en un <code>&lt;canvas&gt;</code> de 1600 px como máximo y la guarda como WebP, que pesa mucho menos. Los GIF no se achican, para no quitarles la animación.</p>
+        <p><b>El servidor revisa:</b> no confía en el nombre del archivo. Lee los primeros bytes, que cada formato tiene distintos. Si no son de PNG, JPG, GIF o WebP, la rechaza.</p>
+        <p><b>Marco cuadrado:</b> la imagen conserva su forma y, si hay que recortarla, se queda la parte de arriba (<code>object-position: top</code>), donde suelen estar las caras.</p>
+        <p class="note warn"><b>Ojo:</b> si cambias una imagen, la vieja se queda en <code>data/images</code> hasta que borras el iceberg completo.</p>
+      </div>
+      <pre><code>// api.js: el archivo va dentro de un FormData
+async uploadImage(icebergId, file) {
+    const form = new FormData();
+    form.append('file', file);
+
+    const response = await request(
+        `/api/icebergs/${icebergId}/images`,
+        { method: 'POST', body: form });
+    return (await response.json()).path;
+}
+
+// ImageStorage.java: los primeros bytes dicen qué es
+if (startsWith(b, 0x89, 0x50, 0x4E, 0x47)) {
+    return "png";   // todo PNG empieza así
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="transfer">
+  <div class="wrap">
+    <h2>Exportar convierte un iceberg en un archivo</h2>
+    <p class="lead">Con <b>Exportar</b> descargas un <code>.json</code> con todo el iceberg, imágenes incluidas. Con <b>Importar</b>, otra persona lo sube y aparece en su Abyss. Lo hace <code>transfer.js</code>.</p>
+    <h3>Exportar</h3>
+    <div class="route" id="route-export"></div>
+    <h3>Importar</h3>
+    <div class="route" id="route-import"></div>
+    <div class="two">
+      <div>
+        <p><b>Sin ids ni fechas:</b> <code>cleanIceberg</code> los quita, porque en otra computadora el servidor pone los suyos.</p>
+        <p><b>Imágenes como texto:</b> cada imagen se convierte en un <i>data URL</i>, un texto largo que empieza con <code>data:image/</code>. Por eso el archivo puede pesar mucho; el máximo es 60 MB.</p>
+        <p class="note warn"><b>Todo o nada:</b> si algo falla a la mitad de importar, la página borra el iceberg incompleto para no dejar basura.</p>
+      </div>
+      <pre><code>// transfer.js, versión corta
+async function importIceberg(file) {
+    const iceberg = await readIcebergFile(file);
+    const created = await api.createIceberg(...); // 1. POST
+
+    try {
+        for (const level of iceberg.levels) {    // 2. imágenes
+            level.imagePath =
+                await uploadEmbedded(created.id, level.image);
+        }
+        await api.updateIceberg(created.id, ...); // 3. PUT
+    } catch (error) {
+        await api.deleteIceberg(created.id);      // deshace
+        throw error;
+    }
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="borrar">
+  <div class="wrap two">
+    <div>
+      <h2>Borrar siempre pregunta antes</h2>
+      <p>Hay dos botones Borrar: el de las tarjetas borra un iceberg entero, y el del panel Editar borra un nivel o un punto. Los dos abren primero una ventana de aviso que dice <b>qué</b> se va a borrar.</p>
+      <p><code>confirmDelete</code> devuelve una <b>Promise</b>: la página se queda esperando hasta que tocas un botón. <b>Cancelar</b> tiene <code>autofocus</code>, así que un Enter por accidente no borra nada.</p>
+      <p>Y hay un interruptor en <code>api.js</code>: con <code>false</code>, los botones salen grises y no hacen nada. Pruébalo aquí, aunque en esta guía nunca se borra nada de verdad.</p>
+      <pre><code>// api.js: el interruptor
+const DELETE_ENABLED = true;
+
+// dialogs.js: espera tu respuesta
+function confirmDelete(title, text) {
+    dialog.showModal();
+    return new Promise((resolve) =&gt; {
+        dialog.addEventListener('close', () =&gt; {
+            resolve(dialog.returnValue === 'delete');
+        }, { once: true });
+    });
+}</code></pre>
+      <p class="note warn"><b>El interruptor solo apaga la página.</b> El servidor todavía acepta <code>DELETE</code> si alguien lo manda por fuera.</p>
+    </div>
+    <div class="demo">
+      <div class="panel">
+        <label class="check" style="margin-top:0"><input type="checkbox" id="del-on" checked> <code>DELETE_ENABLED = <span id="del-val">true</span></code></label>
+        <div class="card"><h4>mario</h4><p>Nivel 5 · 4 puntos</p></div>
+        <div class="row"><button class="btn red" id="del-btn" type="button">Borrar</button></div>
+        <div class="result" id="del-result" aria-live="polite"></div>
+      </div>
+      <dialog class="fake-dialog" id="del-dialog">
+        <form method="dialog">
+          <h4>¿Borrar este nivel?</h4>
+          <p>El nivel "mario" y sus 4 puntos se borrarán para siempre.</p>
+          <p class="redbox">⚠ Esto no se puede deshacer.</p>
+          <div class="row">
+            <button class="btn" value="cancel" autofocus>Cancelar</button>
+            <button class="btn red" value="delete">Borrar</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="compartir">
+  <div class="wrap two">
+    <div>
+      <h2>Un túnel deja entrar a otros a tu computadora</h2>
+      <p>Abyss corre en tu computadora, en <code>localhost:8080</code>. "localhost" significa "esta misma máquina", así que nadie más puede entrar. Un <b>túnel</b> de Cloudflare crea un link público que lleva hasta tu servidor.</p>
+      <ol class="steps">
+        <li>Prende el servidor: <code>.\mvnw.cmd spring-boot:run</code></li>
+        <li>En otra terminal, abre el túnel con el comando de la derecha.</li>
+        <li>Copia el link que termina en <code>trycloudflare.com</code> y pásalo.</li>
+      </ol>
+      <p class="note">Si sale el error <b>429</b>, Cloudflare está recibiendo demasiadas peticiones. Espera un minuto y vuelve a intentar.</p>
+    </div>
+    <div>
+      <pre><code>cloudflared tunnel --url http://localhost:8080</code></pre>
+      <p class="note warn"><b>Cada vez cambia el link,</b> y solo funciona mientras tu computadora y las dos terminales sigan prendidas.</p>
+      <p class="note warn"><b>Quien tenga el link puede editar y borrar.</b> Pásalo solo a gente de confianza.</p>
+      <p class="note warn"><b>Fotos de personas reales:</b> pide permiso antes de subir la foto de alguien, sobre todo con chismes o rumores. Lo que subes al link lo puede ver y guardar cualquiera que lo tenga.</p>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="palabras" style="background:#01070c">
   <div class="wrap">
     <h2>Palabras que usaste en este proyecto</h2>
@@ -345,7 +563,8 @@ saveChange((copy) =&gt; {
     </div>
     <div>
       <h3 style="margin-top:0">Lo que falta del lado del servidor</h3>
-      <p class="note warn"><b>Imágenes:</b> los puntos ya pueden mostrar una imagen, pero el servidor todavía no tiene una ruta para subirlas.</p>
+      <p class="note warn"><b>Imágenes viejas:</b> al cambiar una imagen, la anterior se queda en el disco hasta que borras el iceberg.</p>
+      <p class="note warn"><b>Mensajes en inglés:</b> algunos errores del servidor llegan en inglés, porque el servidor los escribe así.</p>
       <p class="note warn"><b>Dos pestañas:</b> si dos personas editan el mismo iceberg a la vez, el último guardado borra los cambios del otro, porque <code>PUT</code> reemplaza todo.</p>
       <h3>Cómo encontrar errores</h3>
       <ol class="steps">
@@ -364,23 +583,32 @@ saveChange((copy) =&gt; {
 {
 const sections = [
   ['mapa', 'Mapa de archivos', 'Superficie', '#2b7894'],
-  ['viaje', 'Viaje de un dato', 'Bajo el agua', '#1f6580'],
-  ['dom', 'Construir con JS', 'Zona fría', '#174f66'],
-  ['vidrio', 'Vidrio líquido', 'Zona turbia', '#0d3a50'],
-  ['color', 'Color por profundidad', 'Zona turbia', '#092c3e'],
-  ['posicion', 'Posición de los puntos', 'Deep web', '#061f2e'],
-  ['animar', 'Animaciones', 'Deep web', '#041622'],
-  ['guardar', 'Guardar cambios', 'Abismo', '#020b12'],
-  ['palabras', 'Palabras clave', 'Abismo', '#01070c'],
+  ['viaje', 'Viaje de un dato', 'Superficie', '#25708b'],
+  ['dom', 'Construir con JS', 'Bajo el agua', '#1f6580'],
+  ['tarjetas', 'Tarjetas de hielo', 'Bajo el agua', '#1a5a73'],
+  ['vidrio', 'Vidrio líquido', 'Zona fría', '#174f66'],
+  ['color', 'Color por profundidad', 'Zona fría', '#12455b'],
+  ['letras', 'Letras de miedo', 'Zona turbia', '#0d3a50'],
+  ['posicion', 'Posición de los puntos', 'Zona turbia', '#0b3347'],
+  ['animar', 'Animaciones', 'Deep web', '#092c3e'],
+  ['guardar', 'Guardar cambios', 'Deep web', '#072535'],
+  ['imagenes', 'Imágenes', 'Abismo', '#061f2e'],
+  ['transfer', 'Exportar e importar', 'Abismo', '#041622'],
+  ['borrar', 'Borrar con aviso', 'Abismo', '#030f19'],
+  ['compartir', 'Compartir el link', 'Fondo', '#020b12'],
+  ['palabras', 'Palabras clave', 'Fondo', '#01070c'],
   ['retos', 'Retos', 'Fondo', '#000204']
 ];
+// Cada banda toma su color de la lista
+sections.forEach(([id, , , bg]) => { document.getElementById(id).style.background = bg; });
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 // Índice en forma de iceberg
 const layers = document.getElementById('layers');
-const half = [24, 40, 46, 45, 42, 36, 28, 18, 9, 2];
-const left = half.map((h, i) => `${50 - h},${i * 10}`).concat(['50,100']);
-const right = half.map((h, i) => `${50 + h},${i * 10}`).reverse();
+const half = [22, 34, 42, 46, 46, 44, 41, 38, 34, 30, 25, 20, 15, 10, 6, 2];
+const rowH = 100 / half.length;
+const left = half.map((h, i) => `${50 - h},${i * rowH}`).concat(['50,100']);
+const right = half.map((h, i) => `${50 + h},${i * rowH}`).reverse();
 layers.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8f6ff" stop-opacity=".55"/><stop offset="1" stop-color="#d8f6ff" stop-opacity=".06"/></linearGradient></defs><polygon fill="url(#ice)" points="${left.concat(right).join(' ')}"/></svg>`
   + sections.map(([id, name, zone, bg]) => `<li style="background:${bg}"><small>${esc(zone)}</small><a href="#${id}">${esc(name)}</a></li>`).join('');
 layers.querySelector('svg').style.zIndex = 1;
@@ -389,16 +617,16 @@ document.getElementById('nav').innerHTML = sections.map(([id, name]) => `<a href
 
 // Archivos
 const files = {
-  'f-html': [['index.html', 'Inicio: crear, ver y borrar icebergs.'], ['iceberg.html', 'Un iceberg por dentro: niveles, puntos y edición.']],
-  'f-css': [['styles.css', 'Colores, letras, cielo y mar.'], ['glass.css', 'Vidrio, botones, campos y ventanas.'], ['home.css', 'Tarjetas y mensajes del inicio.'], ['animations.css', 'Olas, burbujas y entrada de paneles.'], ['iceberg.css', 'Hielo, niveles y puntos.'], ['abyss.css', 'Medidor, niebla, siluetas y oscuridad.'], ['editor.css', 'Herramientas de edición y avisos.']],
-  'f-js': [['api.js', 'Habla con el servidor.'], ['dialogs.js', 'La ventana de "¿Borrar?".'], ['app.js', 'Todo lo del inicio.'], ['ocean.js', 'Reflejo, inclinación, burbujas y vidrio líquido.'], ['iceberg.js', 'Dibuja niveles, hielo y puntos.'], ['editor.js', 'Editar, guardar y arrastrar.'], ['abyss.js', 'Medidor, partículas, sombras y luz.']]
+  'f-html': [['index.html', 'Inicio: crear, importar, exportar y borrar icebergs.'], ['iceberg.html', 'Un iceberg por dentro: niveles, puntos y edición.']],
+  'f-css': [['styles.css', 'Colores, letras, cielo y mar.'], ['glass.css', 'Vidrio, botones, campos y ventanas.'], ['home.css', 'Tarjetas con forma de iceberg y mensajes del inicio.'], ['animations.css', 'Olas, burbujas y entrada de paneles.'], ['iceberg.css', 'Hielo, niveles y puntos.'], ['abyss.css', 'Medidor, niebla, siluetas y oscuridad.'], ['editor.css', 'Herramientas de edición, avisos y selector de imagen.'], ['fear.css', 'Letras que dan más miedo en cada nivel.']],
+  'f-js': [['api.js', 'Habla con el servidor.'], ['dialogs.js', 'La ventana de "¿Borrar?".'], ['app.js', 'Todo lo del inicio.'], ['transfer.js', 'Exportar e importar archivos .json.'], ['ocean.js', 'Reflejo, inclinación, burbujas y vidrio líquido.'], ['iceberg.js', 'Dibuja niveles, hielo, puntos e imágenes.'], ['editor.js', 'Editar, guardar, arrastrar y subir imágenes.'], ['abyss.js', 'Medidor, partículas, sombras y luz.']]
 };
 for (const [id, list] of Object.entries(files)) {
   document.getElementById(id).innerHTML = list.map(([f, d]) => `<li><code>${f}</code>${esc(d)}</li>`).join('');
 }
 const chips = (names) => names.map((n) => `<span>${n}</span>`).join('');
-document.getElementById('l-home').innerHTML = chips(['styles.css', 'glass.css', 'home.css', 'animations.css', 'api.js', 'dialogs.js', 'app.js', 'ocean.js']);
-document.getElementById('l-berg').innerHTML = chips(['styles.css', 'glass.css', 'animations.css', 'iceberg.css', 'abyss.css', 'editor.css', 'api.js', 'dialogs.js', 'iceberg.js', 'editor.js', 'ocean.js', 'abyss.js']);
+document.getElementById('l-home').innerHTML = chips(['styles.css', 'glass.css', 'home.css', 'animations.css', 'api.js', 'dialogs.js', 'app.js', 'transfer.js', 'ocean.js']);
+document.getElementById('l-berg').innerHTML = chips(['styles.css', 'glass.css', 'animations.css', 'iceberg.css', 'abyss.css', 'editor.css', 'fear.css', 'api.js', 'dialogs.js', 'iceberg.js', 'editor.js', 'ocean.js', 'abyss.js']);
 
 // Rutas dibujadas como paradas
 const route = (id, stops) => {
@@ -421,8 +649,44 @@ route('route-save', [
   ['Pantalla', 'renderIceberg()', false, '']
 ]);
 document.getElementById('routes').innerHTML = [
-  ['GET /api/icebergs', 'Lista del inicio'], ['GET /api/icebergs/{id}', 'Abrir un iceberg'], ['POST /api/icebergs', 'Crear (solo título y descripción)'], ['PUT /api/icebergs/{id}', 'Guardar cualquier cambio'], ['DELETE /api/icebergs/{id}', 'Borrar para siempre']
+  ['GET /api/icebergs', 'Lista del inicio'], ['GET /api/icebergs/{id}', 'Abrir un iceberg'], ['POST /api/icebergs', 'Crear (solo título y descripción)'], ['PUT /api/icebergs/{id}', 'Guardar cualquier cambio'], ['DELETE /api/icebergs/{id}', 'Borrar para siempre (también sus imágenes)'], ['POST /api/icebergs/{id}/images', 'Subir una imagen'], ['GET /api/images/{id}/{archivo}', 'Ver una imagen']
 ].map(([r, d]) => `<tr><td><code>${r}</code></td><td>${d}</td></tr>`).join('');
+
+route('route-image', [
+  ['Editar', 'Eliges una imagen', false, 'archivo'],
+  ['editor.js', 'shrinkImage la achica a WebP', false, 'FormData'],
+  ['api.js', 'POST /api/icebergs/{id}/images', false, 'bytes'],
+  ['ImageStorage', 'Revisa los bytes y la guarda', true, 'ruta'],
+  ['Disco', 'data/images/{id}/….webp', true, 'path'],
+  ['Iceberg', 'imagePath se guarda con PUT', false, '']
+]);
+route('route-export', [
+  ['Tarjeta', 'Tocas Exportar', false, 'iceberg'],
+  ['cleanIceberg', 'Quita ids y fechas', false, 'rutas'],
+  ['imageToText', 'Cada imagen → data URL', false, 'Blob'],
+  ['Descarga', 'mi-iceberg.json', false, '']
+]);
+route('route-import', [
+  ['Archivo', 'Eliges un .json', false, 'lee'],
+  ['POST', 'Crea el iceberg vacío', true, 'id nuevo'],
+  ['Imágenes', 'Sube cada una', true, 'rutas'],
+  ['PUT', 'Manda niveles y puntos', true, ''],
+]);
+
+// Ejemplo: tarjeta de hielo
+const icLv = document.getElementById('ic-lv');
+const icCard = document.getElementById('icecard');
+const drawIce = () => {
+  const n = Number(icLv.value);
+  const sink = Math.min(n / 8, 1);
+  const dark = [13, 58, 80].map((v, i) => Math.round(v + ([2, 11, 18][i] - v) * sink));
+  icCard.style.setProperty('--sink-color', `rgb(${dark})`);
+  document.getElementById('o-lv').textContent = `${n} · --sink = ${sink.toFixed(2)}`;
+  document.getElementById('ic-info').textContent = `${n} ${n === 1 ? 'nivel' : 'niveles'}`;
+};
+icLv.addEventListener('input', drawIce);
+document.getElementById('ic-cut').addEventListener('change', (e) => icCard.classList.toggle('cut', e.target.checked));
+drawIce();
 
 // Ejemplo: construir una tarjeta
 const dTitle = document.getElementById('d-title');
@@ -489,6 +753,47 @@ const drawBands = () => {
 cn.addEventListener('input', drawBands);
 drawBands();
 
+// Ejemplo: letras de miedo (igual que iceberg.js)
+const fearLevel = (depth, isLast) => (isLast ? 4 : Math.min(3, Math.floor(depth * 5)));
+const fLv = document.getElementById('f-lv');
+const fearStage = document.getElementById('fearstage');
+const drawFear = () => {
+  const i = Number(fLv.value) - 1;
+  const depth = i / 6;
+  const fear = fearLevel(depth, i === 6);
+  fearStage.dataset.f = fear;
+  fearStage.style.background = `linear-gradient(rgb(${water(i / 7)}), rgb(${water((i + 1) / 7)}))`;
+  document.getElementById('o-fl').textContent = i + 1;
+  document.getElementById('f-info').textContent = `depth = ${depth.toFixed(2)} → data-fear = "${fear}"`;
+};
+fLv.addEventListener('input', drawFear);
+drawFear();
+document.getElementById('fears').innerHTML = [
+  ['0', 'Cormorant Garamond', 'Inter'], ['1', 'IM Fell English', 'Special Elite'], ['2', 'Grenze Gotisch', 'Special Elite'],
+  ['3', 'Eater, parpadea', 'Rubik Distressed'], ['4', 'Nosifer, gotea', 'Rubik Distressed, falla']
+].map(([f, t, p]) => `<tr><td data-l="Miedo">${f}</td><td data-l="Títulos">${t}</td><td data-l="Puntos">${p}</td></tr>`).join('');
+
+// Ejemplo: borrar con aviso
+const delOn = document.getElementById('del-on');
+const delBtn = document.getElementById('del-btn');
+const delDialog = document.getElementById('del-dialog');
+const delResult = document.getElementById('del-result');
+delOn.addEventListener('change', () => {
+  delBtn.disabled = !delOn.checked;
+  delBtn.title = delOn.checked ? '' : 'Borrar está desactivado por ahora';
+  document.getElementById('del-val').textContent = String(delOn.checked);
+  delResult.textContent = delOn.checked ? '' : 'El botón está gris: no hace nada.';
+});
+delBtn.addEventListener('click', () => {
+  delDialog.returnValue = '';
+  delDialog.showModal();
+});
+delDialog.addEventListener('close', () => {
+  delResult.textContent = delDialog.returnValue === 'delete'
+    ? 'confirmDelete → true. (En la guía no se borra nada.)'
+    : 'confirmDelete → false. No se borró nada.';
+});
+
 // Ejemplo: posición con x e y
 const field = document.getElementById('field');
 const dot = document.getElementById('dot');
@@ -540,13 +845,13 @@ document.getElementById('race-btn').addEventListener('click', () => race.classLi
 document.getElementById('anims').innerHTML = [
   ['Olas', 'animations.css', '9 y 14 s'], ['Burbujas', 'animations.css', '8 a 20 s'], ['Entrada de paneles', 'animations.css', '0.8 s'],
   ['Tarjetas que suben', 'home.css', '0.8 s'], ['Puntos que flotan', 'iceberg.css', '5 a 9 s'], ['Niebla', 'abyss.css', '32 s'],
-  ['Siluetas', 'abyss.css', '40 a 65 s'], ['Ojos rojos', 'abyss.css', '18 s'], ['Partículas', 'abyss.css', '15 a 30 s']
+  ['Siluetas', 'abyss.css', '40 a 65 s'], ['Ojos rojos', 'abyss.css', '18 s'], ['Partículas', 'abyss.css', '15 a 30 s'], ['Letras que parpadean', 'fear.css', '5 a 9 s'], ['Falla de pantalla', 'fear.css', '6 s']
 ].map(([a, f, t]) => `<tr><td data-l="Animación">${a}</td><td data-l="Archivo"><code>${f}</code></td><td data-l="Duración">${t}</td></tr>`).join('');
 
 document.getElementById('words').innerHTML = [
   ['Etiqueta', 'Una pieza de HTML, como <h1> o <button>.', 'index.html'],
   ['id y class', 'Nombres para encontrar etiquetas. Un id es único; una class se repite.', 'id="iceberg-list", class="glass"'],
-  ['Variable de CSS', 'Un valor con nombre que se reutiliza.', '--deep, --depth, --mouse-x'],
+  ['Variable de CSS', 'Un valor con nombre que se reutiliza.', '--sink, --depth, --mouse-x'],
   ['flex y grid', 'Formas de acomodar cosas en fila o en cuadrícula.', 'formulario y tarjetas'],
   ['position', 'absolute coloca sobre algo, fixed se queda quieto y sticky se pega al bajar.', 'puntos, medidor, barra'],
   ['transform', 'Mover, girar o escalar sin cambiar el acomodo.', 'inclinación de tarjetas'],
@@ -561,7 +866,15 @@ document.getElementById('words').innerHTML = [
   ['try y catch', 'Intentar algo y atrapar el error si falla.', 'createIceberg'],
   ['JSON', 'Texto con datos que entienden el navegador y el servidor.', 'data/icebergs/*.json'],
   ['<dialog>', 'Ventana que aparece encima de la página.', 'borrar, editar, ver punto'],
-  ['structuredClone', 'Hace una copia completa de un objeto.', 'saveChange']
+  ['structuredClone', 'Hace una copia completa de un objeto.', 'saveChange'],
+  ['clip-path', 'Recorta una caja con una forma.', 'tarjetas de iceberg'],
+  ['mask-image', 'Desvanece una parte para que no haya cortes duros.', 'niebla y oscuridad'],
+  ['data-*', 'Un atributo propio para guardar un dato en una etiqueta.', 'data-fear, data-id'],
+  ['FormData', 'Un sobre para mandar archivos al servidor.', 'api.uploadImage'],
+  ['canvas', 'Una hoja donde JavaScript dibuja; sirve para achicar fotos.', 'shrinkImage'],
+  ['Blob', 'Un archivo guardado en la memoria del navegador.', 'exportIceberg'],
+  ['data URL', 'Un archivo escrito como texto: data:image/...', 'imágenes dentro del .json'],
+  ['Túnel', 'Un link público que llega hasta tu computadora.', 'cloudflared']
 ].map((r) => `<tr>${r.map((c, i) => `<td data-l="${['Palabra', 'Qué es', 'Dónde'][i]}">${i === 2 ? `<code>${esc(c)}</code>` : esc(c)}</td>`).join('')}</tr>`).join('');
 
 document.getElementById('challenges').innerHTML = [
@@ -569,7 +882,9 @@ document.getElementById('challenges').innerHTML = [
   ['Muestra la fecha en cada tarjeta', 'En createCard de app.js, usa new Date(iceberg.createdAt).toLocaleDateString(\'es-MX\') y ponla en un <p> nuevo.'],
   ['Agrega un buscador al inicio', 'Pon un <input> arriba de la lista. En su evento input, guarda el texto y usa icebergs.filter() antes de crear las tarjetas.'],
   ['Cuenta los puntos en cada nivel', 'En createLevel de iceberg.js, agrega un <span> con level.points.length junto al nombre.'],
-  ['Permite editar el título del iceberg', 'Usa saveChange((copy) => { copy.title = nuevoTitulo; }). Después de guardar, renderIceberg ya cambia la barra de arriba.']
+  ['Permite editar el título del iceberg', 'Usa saveChange((copy) => { copy.title = nuevoTitulo; }). Después de guardar, renderIceberg ya cambia la barra de arriba.'],
+  ['Cambia la letra de un nivel de miedo', 'Busca la letra en fonts.google.com, agrégala al <link> de iceberg.html y cámbiala en fear.css, en [data-fear="2"] h2.'],
+  ['Pon un botón Exportar dentro del iceberg', 'En iceberg.html agrega un botón junto a Editar. En su clic llama exportIceberg(iceberg, boton), y carga transfer.js antes de iceberg.js.']
 ].map(([t, h], i) => `<details><summary>${i + 1}. ${esc(t)}</summary><p>${esc(h)}</p></details>`).join('');
 
 // Botón Copiar en cada bloque de código

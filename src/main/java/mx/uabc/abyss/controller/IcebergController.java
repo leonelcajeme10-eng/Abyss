@@ -24,16 +24,19 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import mx.uabc.abyss.model.Iceberg;
 import mx.uabc.abyss.service.IcebergManager;
+import mx.uabc.abyss.storage.ImageStorage;
 
 @RestController
 @RequestMapping("/api/icebergs")
 public class IcebergController {
     private final IcebergManager manager;
     private final IcebergValidator validator;
+    private final ImageStorage images;
 
-    public IcebergController(IcebergManager manager, IcebergValidator validator) {
+    public IcebergController(IcebergManager manager, IcebergValidator validator, ImageStorage images) {
         this.manager = manager;
         this.validator = validator;
+        this.images = images;
     }
 
     @GetMapping
@@ -59,6 +62,7 @@ public class IcebergController {
     @DeleteMapping("/{id}")
     public void deleteIceberg(@PathVariable UUID id) throws IOException {
         manager.delete(id);
+        images.deleteAll(id); // también borra sus imágenes
     }
 
     @PutMapping("/{id}")

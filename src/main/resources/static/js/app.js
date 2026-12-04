@@ -21,9 +21,13 @@ function countText(number, singular, plural) {
 
 // Pregunta y después borra
 async function deleteIceberg(iceberg, button) {
+    if (!DELETE_ENABLED) {
+        return;
+    }
+
     const confirmed = await confirmDelete(
         '¿Borrar este iceberg?',
-        `"${iceberg.title}" se borrará para siempre, con todos sus niveles y puntos.`
+        `"${iceberg.title}" se borrará para siempre, con todos sus niveles, puntos e imágenes.`
     );
 
     if (!confirmed) {
@@ -84,6 +88,10 @@ function createCard(iceberg, index) {
     deleteButton.textContent = 'Borrar';
     deleteButton.setAttribute('aria-label', `Borrar ${iceberg.title}`);
     deleteButton.addEventListener('click', () => deleteIceberg(iceberg, deleteButton));
+    if (!DELETE_ENABLED) {
+        deleteButton.disabled = true;
+        deleteButton.title = DELETE_OFF_TEXT;
+    }
 
     const openLink = document.createElement('a');
     openLink.className = 'glass-button small-button';
@@ -91,9 +99,17 @@ function createCard(iceberg, index) {
     openLink.textContent = 'Abrir';
     openLink.setAttribute('aria-label', `Abrir ${iceberg.title}`);
 
+    // Botón de exportar (la función está en transfer.js)
+    const exportButton = document.createElement('button');
+    exportButton.type = 'button';
+    exportButton.className = 'glass-button small-button';
+    exportButton.textContent = 'Exportar';
+    exportButton.setAttribute('aria-label', `Exportar ${iceberg.title}`);
+    exportButton.addEventListener('click', () => exportIceberg(iceberg, exportButton));
+
     const actions = document.createElement('div');
     actions.className = 'card-actions';
-    actions.append(openLink, deleteButton);
+    actions.append(openLink, exportButton, deleteButton);
 
     card.append(water, title, description, info, actions);
     return card;
@@ -135,8 +151,9 @@ async function createIceberg(event) {
     event.preventDefault();
 
     const form = event.currentTarget;
-    const button = form.querySelector('button');
+    const button = document.getElementById('create-button');
     const message = document.getElementById('form-message');
+    message.classList.remove('ok');
     const body = {
         title: document.getElementById('title').value.trim(),
         description: document.getElementById('description').value.trim()
