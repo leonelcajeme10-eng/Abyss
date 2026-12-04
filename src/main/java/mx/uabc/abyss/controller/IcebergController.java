@@ -63,11 +63,12 @@ public class IcebergController {
 
     @PutMapping("/{id}")
     public Iceberg updateIceberg(@PathVariable UUID id, @RequestBody Iceberg body) {
-        if (body == null) {
+        validator.validateIceberg(body);
+        Iceberg updated = manager.update(id, body);
+        if (updated == null) {
             throw new NoSuchElementException("Iceberg not found.");
         }
-        validator.validateIceberg(body);
-        return manager.update(id, body);
+        return updated;
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
