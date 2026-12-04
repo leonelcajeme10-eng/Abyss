@@ -1,0 +1,120 @@
+/* Letras que dan más miedo al bajar.
+   iceberg.js pone data-fear en cada nivel: 0 arriba, 4 en el último. */
+
+/* 1: un libro viejo y gastado */
+[data-fear="1"] h2 {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-weight: 400;
+}
+
+[data-fear="1"] .point-text {
+    font-family: 'Special Elite', 'Courier New', monospace;
+}
+
+/* 2: letra gótica, como de un manuscrito prohibido */
+[data-fear="2"] h2 {
+    font-family: 'Grenze Gotisch', Georgia, serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 14px rgba(0, 0, 0, 0.9), 0 2px 2px rgba(0, 0, 0, 0.8);
+}
+
+[data-fear="2"] .point-text {
+    font-family: 'Special Elite', 'Courier New', monospace;
+    letter-spacing: 0.03em;
+}
+
+/* 3: letras mordidas y deformes que parpadean, como una luz que falla */
+[data-fear="3"] h2 {
+    font-family: 'Eater', Georgia, serif;
+    font-weight: 400;
+    color: #d9e4e2;
+    text-shadow: 0 0 18px rgba(127, 155, 122, 0.45), 0 2px 3px #000;
+    animation: flicker 7s steps(1) infinite;
+}
+
+[data-fear="3"] .point-text {
+    font-family: 'Rubik Distressed', 'Courier New', monospace;
+    letter-spacing: 0.04em;
+}
+
+/* 4: el fondo. Letras que gotean, brillan en rojo y fallan */
+[data-fear="4"] h2 {
+    font-family: 'Nosifer', Georgia, serif;
+    font-size: clamp(1.4rem, 3.4vw, 2.2rem);
+    font-weight: 400;
+    color: #ead6d6;
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 16px rgba(163, 58, 58, 0.8), 0 0 2px #000;
+    animation: flicker 5s steps(1) infinite;
+}
+
+[data-fear="4"] .point-text {
+    font-family: 'Rubik Distressed', 'Courier New', monospace;
+    letter-spacing: 0.05em;
+    animation: glitch 6s steps(1) infinite;
+    animation-delay: var(--wait);
+}
+
+[data-fear="4"] .the-end {
+    font-family: 'Nosifer', Georgia, serif;
+    font-size: 1.1rem;
+    color: #8a4a4a;
+    animation: flicker 9s steps(1) infinite;
+}
+
+/* El panel de un punto usa la letra de su nivel */
+.point-dialog[data-fear="1"] h2 { font-family: 'IM Fell English', Georgia, serif; }
+.point-dialog[data-fear="2"] h2 { font-family: 'Grenze Gotisch', Georgia, serif; }
+.point-dialog[data-fear="3"] h2 { font-family: 'Eater', Georgia, serif; }
+.point-dialog[data-fear="4"] h2 {
+    font-family: 'Nosifer', Georgia, serif;
+    font-size: 1.6rem;
+    color: #ead6d6;
+    text-shadow: 0 0 14px rgba(163, 58, 58, 0.7);
+}
+
+.point-dialog[data-fear="3"] #point-description,
+.point-dialog[data-fear="4"] #point-description {
+    font-family: 'Special Elite', 'Courier New', monospace;
+}
+
+/* Casi siempre se ve normal; de vez en cuando se apaga un instante */
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    90% { opacity: 0.35; }
+    91% { opacity: 1; }
+    93% { opacity: 0.6; }
+    94% { opacity: 1; }
+}
+
+/* Falla de pantalla: el texto se separa en rojo y azul por un momento */
+@keyframes glitch {
+    0%, 100% {
+        text-shadow: none;
+        transform: none;
+    }
+
+    92% {
+        text-shadow: -2px 0 #c0392b, 2px 0 #4d9db5;
+        transform: translateX(1px);
+    }
+
+    94% {
+        text-shadow: 2px 0 #c0392b, -2px 0 #4d9db5;
+        transform: translateX(-1px);
+    }
+
+    96% {
+        text-shadow: none;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-fear] h2,
+    [data-fear] .point-text,
+    [data-fear] .the-end {
+        animation: none;
+    }
+}

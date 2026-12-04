@@ -13,6 +13,7 @@ import mx.uabc.abyss.model.Iceberg;
 import mx.uabc.abyss.service.AutoSaveService;
 import mx.uabc.abyss.service.IcebergManager;
 import mx.uabc.abyss.storage.IcebergRepository;
+import mx.uabc.abyss.storage.ImageStorage;
 import tools.jackson.databind.ObjectMapper;
 
 @SpringBootApplication
@@ -29,6 +30,11 @@ public class AbyssApplication {
 		IcebergManager manager = new IcebergManager(repository);
 		manager.loadAll();
 		return manager;
+	}
+
+	@Bean
+	ImageStorage imageStorage() {
+		return new ImageStorage(Path.of("data", "images"));
 	}
 
 	@Bean(initMethod = "start", destroyMethod = "stop")

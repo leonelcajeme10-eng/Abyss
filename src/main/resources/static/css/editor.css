@@ -134,3 +134,32 @@ select.glass-input option {
         transition: none;
     }
 }
+
+/* Elegir imagen al editar */
+.image-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+#edit-image-preview {
+    width: 96px;
+    height: auto;
+    max-height: 130px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: center top;
+}
+
+#edit-image-preview[hidden],
+#edit-image-remove[hidden] {
+    display: none;
+}
+
+.image-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}

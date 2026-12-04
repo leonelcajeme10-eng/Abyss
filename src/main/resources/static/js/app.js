@@ -97,7 +97,7 @@ function createCard(iceberg, index) {
     exportButton.className = 'glass-button small-button';
     exportButton.textContent = 'Exportar';
     exportButton.setAttribute('aria-label', `Exportar ${iceberg.title}`);
-    exportButton.addEventListener('click', () => exportIceberg(iceberg));
+    exportButton.addEventListener('click', () => exportIceberg(iceberg, exportButton));
 
     const actions = document.createElement('div');
     actions.className = 'card-actions';

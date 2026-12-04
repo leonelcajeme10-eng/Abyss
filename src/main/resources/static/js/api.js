@@ -50,6 +50,19 @@ const api = {
         return response.json();
     },
 
+    // Sube una imagen y responde con su ruta, por ejemplo "/api/images/..."
+    async uploadImage(icebergId, file) {
+        const form = new FormData();
+        form.append('file', file);
+
+        const response = await request(`/api/icebergs/${encodeURIComponent(icebergId)}/images`, {
+            method: 'POST',
+            body: form
+        });
+        const data = await response.json();
+        return data.path;
+    },
+
     async deleteIceberg(id) {
         await request(`/api/icebergs/${encodeURIComponent(id)}`, { method: 'DELETE' });
     }

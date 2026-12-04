@@ -3,6 +3,7 @@
 let saveQueue = Promise.resolve(); // los guardados van en fila
 let editTarget = null;             // qué se está editando en la ventana
 let toastTimer = null;
+let editImage = { mode: 'keep', file: null, url: null }; // keep, new o remove
 
 function isEditing() {
     return document.body.classList.contains('editing');
@@ -106,7 +107,95 @@ function moveLevel(levelId, step) {
 
 // ---------- Ventana de edición ----------
 
-function openEditor(target, title, name) {
+// ---------- Imagen en la ventana de edición ----------
+
+const MAX_IMAGE_SIDE = 1600;           // píxeles
+const MAX_IMAGE_BYTES = 8 * 1024 * 1024; // lo mismo que acepta el servidor
+
+// Achica fotos grandes antes de subirlas, para que carguen rápido
+async function shrinkImage(file) {
+    if (file.type === 'image/gif') {
+        return file; // achicar un GIF quitaría su animación
+    }
+
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(bitmap.width, bitmap.height));
+
+    if (scale === 1 && file.size <= 1.5 * 1024 * 1024) {
+        bitmap.close();
+        return file;
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+
+    return new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.85));
+}
+
+function showImagePreview(path) {
+    const preview = document.getElementById('edit-image-preview');
+    preview.hidden = !path;
+    if (path) {
+        preview.src = path;
+    } else {
+        preview.removeAttribute('src');
+    }
+    document.getElementById('edit-image-remove').hidden = !path;
+}
+
+function resetEditImage(currentPath) {
+    if (editImage.url) {
+        URL.revokeObjectURL(editImage.url);
+    }
+    editImage = { mode: 'keep', file: null, url: null };
+    showImagePreview(isOurImage(currentPath) ? currentPath : null);
+}
+
+function chooseImage(event) {
+    const file = event.currentTarget.files[0];
+    event.currentTarget.value = '';
+
+    if (!file) {
+        return;
+    }
+    if (!file.type.startsWith('image/')) {
+        document.getElementById('edit-message').textContent = 'Ese archivo no es una imagen.';
+        return;
+    }
+
+    resetEditImage(null);
+    editImage = { mode: 'new', file: file, url: URL.createObjectURL(file) };
+    showImagePreview(editImage.url);
+    document.getElementById('edit-message').textContent = '';
+}
+
+function removeImage() {
+    resetEditImage(null);
+    editImage.mode = 'remove';
+}
+
+// Sube la imagen nueva, si hay. Devuelve undefined = no cambia, null = quitar, o la ruta nueva
+async function imagePathFromEditor() {
+    if (editImage.mode === 'remove') {
+        return null;
+    }
+    if (editImage.mode !== 'new') {
+        return undefined;
+    }
+
+    const file = await shrinkImage(editImage.file);
+    if (file.size > MAX_IMAGE_BYTES) {
+        throw new Error('La imagen pesa demasiado. El máximo es 8 MB.');
+    }
+    return api.uploadImage(iceberg.id, file);
+}
+
+// ---------- Abrir la ventana ----------
+
+function openEditor(target, title, name, imagePath) {
     const isPoint = target.type === 'point';
 
     editTarget = target;
@@ -117,6 +206,7 @@ function openEditor(target, title, name) {
     document.getElementById('edit-description-field').hidden = !isPoint;
     document.getElementById('edit-level-field').hidden = !isPoint;
     document.getElementById('edit-delete').hidden = !target.id;
+    resetEditImage(imagePath);
     document.getElementById('edit-dialog').showModal();
     document.getElementById('edit-name').focus();
 }
@@ -126,7 +216,8 @@ function openLevelEditor(levelId) {
     openEditor(
         { type: 'level', id: levelId },
         level ? 'Editar nivel' : 'Nuevo nivel',
-        level ? level.name : ''
+        level ? level.name : '',
+        level?.imagePath
     );
 }
 
@@ -136,7 +227,8 @@ function openPointEditor(levelId, pointId) {
     openEditor(
         { type: 'point', id: pointId, levelId: levelId },
         point ? 'Editar punto' : 'Nuevo punto',
-        point ? point.title : ''
+        point ? point.title : '',
+        point?.imagePath
     );
 
     const select = document.getElementById('edit-level');
@@ -149,10 +241,14 @@ function openPointEditor(levelId, pointId) {
 function applyEdit(copy, target, values) {
     if (target.type === 'level') {
         if (target.id) {
-            findLevel(copy, target.id).name = values.name;
+            const level = findLevel(copy, target.id);
+            level.name = values.name;
+            if (values.imagePath !== undefined) {
+                level.imagePath = values.imagePath;
+            }
         } else {
             const levels = sortedLevels(copy);
-            levels.push({ name: values.name, points: [] });
+            levels.push({ name: values.name, imagePath: values.imagePath ?? null, points: [] });
             renumber(levels);
             copy.levels = levels;
         }
@@ -171,6 +267,9 @@ function applyEdit(copy, target, values) {
 
     point.title = values.name;
     point.description = values.description;
+    if (values.imagePath !== undefined) {
+        point.imagePath = values.imagePath;
+    }
 
     // ¿Cambió de nivel?
     if (values.levelId !== target.levelId) {
@@ -180,8 +279,9 @@ function applyEdit(copy, target, values) {
     }
 }
 
-// Bloquea los botones mientras se guarda
-async function runInEditor(change, doneText) {
+// Bloquea los botones mientras se guarda.
+// prepare puede subir una imagen antes y devuelve el cambio que se guardará
+async function runInEditor(prepare, doneText) {
     const buttons = document.querySelectorAll('#edit-form button');
     const message = document.getElementById('edit-message');
 
@@ -189,6 +289,7 @@ async function runInEditor(change, doneText) {
     buttons.forEach((button) => { button.disabled = true; });
 
     try {
+        const change = await prepare();
         await saveChange(change);
         document.getElementById('edit-dialog').close();
         showToast(doneText);
@@ -214,7 +315,10 @@ function submitEditor(event) {
         return;
     }
 
-    runInEditor((copy) => applyEdit(copy, target, values), 'Guardado');
+    runInEditor(async () => {
+        values.imagePath = await imagePathFromEditor();
+        return (copy) => applyEdit(copy, target, values);
+    }, 'Guardado');
 }
 
 async function deleteFromEditor() {
@@ -229,7 +333,7 @@ async function deleteFromEditor() {
         return;
     }
 
-    runInEditor((copy) => {
+    runInEditor(async () => (copy) => {
         if (isLevel) {
             copy.levels = sortedLevels(copy).filter((level) => level.id !== target.id);
             renumber(copy.levels);
@@ -354,6 +458,11 @@ document.getElementById('edit-button').addEventListener('click', (event) => {
 document.getElementById('add-level-button').addEventListener('click', () => openLevelEditor(null));
 document.getElementById('edit-form').addEventListener('submit', submitEditor);
 document.getElementById('edit-delete').addEventListener('click', deleteFromEditor);
+document.getElementById('edit-image-choose').addEventListener('click', () => {
+    document.getElementById('edit-image-file').click();
+});
+document.getElementById('edit-image-file').addEventListener('change', chooseImage);
+document.getElementById('edit-image-remove').addEventListener('click', removeImage);
 document.getElementById('edit-cancel').addEventListener('click', () => {
     document.getElementById('edit-dialog').close();
 });

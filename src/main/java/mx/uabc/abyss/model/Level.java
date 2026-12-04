@@ -7,6 +7,7 @@ public class Level {
     private UUID id;
     private String name;
     private int depth;
+    private String imagePath;
     private List<IcebergPoint> points = new ArrayList<>();
 
     public Level(){
@@ -64,6 +65,14 @@ public class Level {
 
     public void setDepth(int depth) {
         this.depth = depth;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
     }
 
     public List<IcebergPoint> getPoints() {
