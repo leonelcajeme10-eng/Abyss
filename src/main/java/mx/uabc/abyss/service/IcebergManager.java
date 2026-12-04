@@ -8,7 +8,9 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.Set;
 import mx.uabc.abyss.model.Iceberg;
+import mx.uabc.abyss.model.IcebergPoint;
 import mx.uabc.abyss.storage.IcebergRepository;
+import mx.uabc.abyss.model.Level;
 
 public class IcebergManager { // almacena el contenido del iceberg en memoria mediante un hash map
     private final Map<UUID, Iceberg> icebergs = new ConcurrentHashMap<>();
@@ -65,6 +67,37 @@ public class IcebergManager { // almacena el contenido del iceberg en memoria me
                     repository.save(iceberg);
                 } catch (IOException e) {
                     dirtyIds.add(id); // falló: lo intentamos la próxima vez
+                }
+            }
+        }
+    }
+
+    public Iceberg update(UUID id, Iceberg changed) {
+        Iceberg old = getById(id);
+        if (old == null) {
+            return null;
+        }
+
+        changed.setId(id);
+        changed.setCreatedAt(old.getCreatedAt()); // la fecha de creación no cambia
+        assignMissingIds(changed);
+
+        changed.touch();
+        icebergs.put(changed.getId(), changed);
+        dirtyIds.add(changed.getId());
+
+        return changed;
+    }
+
+    private void assignMissingIds(Iceberg iceberg) {
+        for (Level level : iceberg.getLevels()) {
+            if (level.getId() == null) {
+                level.setId(UUID.randomUUID());
+            }
+
+            for (IcebergPoint point : level.getPoints()) {
+                if (point.getId() == null){
+                    point.setId(UUID.randomUUID());
                 }
             }
         }

@@ -36,3 +36,4 @@ public class AbyssApplication {
 		return new AutoSaveService(manager);
 	}
 }
+	
