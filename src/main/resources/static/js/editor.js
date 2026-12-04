@@ -205,7 +205,10 @@ function openEditor(target, title, name, imagePath) {
     document.getElementById('edit-message').textContent = '';
     document.getElementById('edit-description-field').hidden = !isPoint;
     document.getElementById('edit-level-field').hidden = !isPoint;
-    document.getElementById('edit-delete').hidden = !target.id;
+    const deleteButton = document.getElementById('edit-delete');
+    deleteButton.hidden = !target.id;
+    deleteButton.disabled = !DELETE_ENABLED;
+    deleteButton.title = DELETE_ENABLED ? '' : DELETE_OFF_TEXT;
     resetEditImage(imagePath);
     document.getElementById('edit-dialog').showModal();
     document.getElementById('edit-name').focus();
@@ -322,11 +325,27 @@ function submitEditor(event) {
 }
 
 async function deleteFromEditor() {
+    if (!DELETE_ENABLED) {
+        return;
+    }
+
     const target = editTarget;
     const isLevel = target.type === 'level';
+    // La advertencia dice exactamente qué se va a borrar
+    let message;
+    if (isLevel) {
+        const level = findLevel(iceberg, target.id);
+        const count = level?.points.length ?? 0;
+        const points = `${count} ${count === 1 ? 'punto' : 'puntos'}`;
+        message = `El nivel "${level?.name ?? ''}" y sus ${points} se borrarán para siempre.`;
+    } else {
+        const point = findPoint(iceberg, target.levelId, target.id);
+        message = `El punto "${point?.title ?? ''}" se borrará para siempre.`;
+    }
+
     const confirmed = await confirmDelete(
         isLevel ? '¿Borrar este nivel?' : '¿Borrar este punto?',
-        isLevel ? 'También se borrarán todos sus puntos. No se puede deshacer.' : 'No se puede deshacer.'
+        message
     );
 
     if (!confirmed) {

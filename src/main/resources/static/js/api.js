@@ -1,3 +1,9 @@
+// Interruptor para borrar. Por ahora está apagado (false):
+// los botones "Borrar" se ven grises y no hacen nada.
+// Cámbialo a true para volver a poder borrar.
+const DELETE_ENABLED = true;
+const DELETE_OFF_TEXT = 'Borrar está desactivado por ahora';
+
 // Envía una petición y revisa si salió bien
 async function request(url, options) {
     const response = await fetch(url, options);

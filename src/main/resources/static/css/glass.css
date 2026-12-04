@@ -187,6 +187,17 @@ a.glass-button {
     color: var(--text-soft);
 }
 
+/* Aviso rojo en la ventana de borrar */
+.confirm-dialog .delete-warning {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 120, 120, 0.45);
+    border-radius: 12px;
+    background: rgba(160, 40, 40, 0.25);
+    color: #ffc9c9;
+    font-weight: 600;
+}
+
 .dialog-actions {
     display: flex;
     flex-wrap: wrap;

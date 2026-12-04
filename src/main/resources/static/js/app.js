@@ -21,9 +21,13 @@ function countText(number, singular, plural) {
 
 // Pregunta y después borra
 async function deleteIceberg(iceberg, button) {
+    if (!DELETE_ENABLED) {
+        return;
+    }
+
     const confirmed = await confirmDelete(
         '¿Borrar este iceberg?',
-        `"${iceberg.title}" se borrará para siempre, con todos sus niveles y puntos.`
+        `"${iceberg.title}" se borrará para siempre, con todos sus niveles, puntos e imágenes.`
     );
 
     if (!confirmed) {
@@ -84,6 +88,10 @@ function createCard(iceberg, index) {
     deleteButton.textContent = 'Borrar';
     deleteButton.setAttribute('aria-label', `Borrar ${iceberg.title}`);
     deleteButton.addEventListener('click', () => deleteIceberg(iceberg, deleteButton));
+    if (!DELETE_ENABLED) {
+        deleteButton.disabled = true;
+        deleteButton.title = DELETE_OFF_TEXT;
+    }
 
     const openLink = document.createElement('a');
     openLink.className = 'glass-button small-button';
