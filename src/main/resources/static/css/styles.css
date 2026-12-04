@@ -1,0 +1,80 @@
+/* Colores y letras que usaremos en todo el proyecto */
+:root {
+    --sky: #b9dbe6;
+    --surface: #4d9db5;
+    --shallow: #1f6580;
+    --middle: #0d3a50;
+    --deep: #061f2e;
+    --abyss: #020b12;
+    --bottom: #000204;
+
+    --text: #eefaff;
+    --text-soft: #c3dde6;
+
+    --font-title: 'Cormorant Garamond', Georgia, serif;
+    --font-text: 'Inter', system-ui, sans-serif;
+}
+
+/* El ancho incluye el relleno y el borde */
+* {
+    box-sizing: border-box;
+}
+
+/* El cielo */
+body {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font-text);
+    line-height: 1.6;
+    background: var(--sky);
+}
+
+/* El mar */
+.sea {
+    position: relative;
+    min-height: 110vh;
+    margin-top: 150px;
+    padding-bottom: 120px;
+    background: linear-gradient(
+        to bottom,
+        var(--surface) 0%,
+        var(--shallow) 22%,
+        var(--middle) 45%,
+        var(--deep) 68%,
+        var(--abyss) 86%,
+        var(--bottom) 100%
+    );
+}
+
+.sea-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Título */
+.hero {
+    padding: 80px 20px 40px;
+    text-align: center;
+    color: var(--deep);
+}
+
+h1 {
+    margin: 0;
+    font-family: var(--font-title);
+    font-size: clamp(4rem, 12vw, 8rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.08em;
+}
+
+.subtitle {
+    margin: 12px 0 0;
+    font-size: 1.1rem;
+}
+
+/* Contenido centrado */
+.content {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    padding: 20px;
+}

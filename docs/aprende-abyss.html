@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprende Abyss</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* VOICE everyday: una guía para aprender, tranquila y clara
+   IDEA el propio iceberg de Abyss: cada tema es un nivel y la página se oscurece al bajar
+   PICTURE un iceberg cuyos niveles son el índice; luego un ejemplo vivo por tema
+   COLOUR cielo #b9dbe6 que baja a negro #000204; hielo #d8f6ff; rojo #ff9d9d solo para advertencias
+   TYPE Cormorant Garamond para títulos + Inter para texto + JetBrains Mono para código
+   LAYOUT título y frase arriba, iceberg a lo ancho debajo; cada tema es una banda completa con texto y ejemplo lado a lado; en celular todo en una columna */
+:root{color-scheme:dark;--sky:#b9dbe6;--ink:#eefaff;--soft:#c3dde6;--ice:#d8f6ff;--warn:#ff9d9d;--line:rgba(255,255,255,.2);--panel:rgba(255,255,255,.07);--code:rgba(0,4,8,.55)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:#000204;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);margin:0}
+h2{font-size:clamp(2rem,4.5vw,3rem);margin:0 0 12px}
+h3{font-size:1.6rem;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--ice)}
+code{font-family:'JetBrains Mono',Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lead{font-size:1.15rem;color:var(--soft)}
+.note{border-left:3px solid var(--ice);padding:10px 14px;background:var(--panel);border-radius:0 12px 12px 0;max-width:68ch;margin:0 0 14px}
+.warn{border-left-color:var(--warn)}
+.warn b{color:var(--warn)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+pre{position:relative;margin:0 0 14px;padding:16px;padding-top:40px;background:var(--code);border:1px solid var(--line);border-radius:14px;overflow-x:auto;font:13.5px/1.6 'JetBrains Mono',Consolas,monospace;color:#d9eef5}
+.copy{position:absolute;top:8px;right:8px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.1);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}
+.copy:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* --- Arriba --- */
+.hero{background:var(--sky);color:#061f2e;padding-bottom:0}
+.hero .lead{color:#0d3a50;margin-top:14px}
+.nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:rgba(2,11,18,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav a{flex:none;padding:6px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px}
+.nav a:hover{background:rgba(255,255,255,.12)}
+@media(max-width:900px){.nav{position:static}}
+.berg{position:relative;margin:28px calc(-1 * max(5vw,16px)) 0}
+.tip{display:block;width:min(300px,46%);height:110px;margin:0 auto -1px}
+.layers{position:relative;list-style:none;margin:0;padding:0}
+.layers svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.layers li{position:relative;display:flex;justify-content:center;align-items:center;height:46px;border-top:1px solid rgba(255,255,255,.18)}
+.layers a{position:relative;padding:6px 16px;border-radius:999px;background:rgba(2,16,24,.72);border:1px solid rgba(255,255,255,.35);color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.layers a:hover{transform:scale(1.07)}
+.layers small{position:absolute;left:max(5vw,16px);font-size:13px;color:rgba(238,250,255,.8)}
+/* --- Mapa de archivos --- */
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.files ul{list-style:none;margin:10px 0 0;padding:0}
+.files li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.files li code{display:block;color:var(--ice)}
+.loads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1);font:13px 'JetBrains Mono',monospace}
+/* --- Rutas --- */
+.route{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:20px 0}
+.stop{flex:1 1 150px;padding:14px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid var(--line)}
+.stop b{display:block;font-size:15px}
+.stop span{font-size:14px;color:var(--soft)}
+.stop.server{background:rgba(0,0,0,.25);border-style:dashed}
+.arrow{flex:0 0 74px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:12px;color:var(--soft);text-align:center;line-height:1.25}
+.arrow::after{content:'→';font-size:22px;color:var(--ice)}
+@media(max-width:700px){.route{flex-direction:column}.stop{flex:none}.arrow{flex:none;padding:6px 0;flex-direction:row;gap:8px}.arrow::after{content:'↓'}}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td code{white-space:nowrap}
+/* --- Ejemplos vivos --- */
+.demo label{display:block;font-size:14px;margin-bottom:10px}
+.demo input[type=text]{display:block;width:100%;margin-top:4px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.3);color:var(--ink);font:16px Inter,sans-serif}
+.demo input[type=range]{display:block;width:100%;margin-top:4px;accent-color:var(--ice);height:28px}
+.out{float:right;font-family:'JetBrains Mono',monospace;color:var(--ice)}
+.card{margin-top:14px;padding:18px;border-radius:22px;background:rgba(6,31,46,.6);border:1px solid rgba(255,255,255,.35);overflow-wrap:anywhere}
+.card h4{margin:0 0 6px;font:600 1.6rem/1.1 'Cormorant Garamond',serif}
+.card p{margin:0;color:var(--soft)}
+.stage{position:relative;height:250px;border-radius:22px;overflow:hidden;background:repeating-linear-gradient(115deg,#4d9db5 0 26px,#1f6580 26px 52px)}
+.stage i{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#d8f6ff55 60%)}
+.glassbox{position:absolute;inset:36px 12%;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:#fff;font-weight:600}
+.bands{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:1px solid var(--line);height:330px}
+.bands div{flex:1;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font:13px 'JetBrains Mono',monospace;color:#fff;text-shadow:0 1px 3px #000}
+.field{position:relative;height:250px;border-radius:22px;border:1px dashed rgba(255,255,255,.5);background:rgba(0,0,0,.25);touch-action:none}
+.dot{position:absolute;max-width:200px;width:max-content;padding:9px 18px;border-radius:999px;background:#14607a;border:1px solid rgba(255,255,255,.6);color:#fff;font:600 15px Inter,sans-serif;cursor:grab;user-select:none}
+.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;font:13px 'JetBrains Mono',monospace}
+.readout div{padding:8px 10px;border-radius:10px;background:var(--code)}
+.check{display:flex;gap:8px;align-items:center;font-size:15px;margin-top:12px}
+.check input{width:20px;height:20px;accent-color:var(--ice)}
+.race{display:grid;gap:12px;margin:12px 0}
+.lane{position:relative;height:44px;border-radius:999px;background:rgba(255,255,255,.08)}
+.lane span{position:absolute;left:4px;top:4px;width:36px;height:36px;border-radius:50%;background:var(--ice)}
+.lane small{position:absolute;right:14px;top:11px;font-size:13px;color:var(--soft)}
+.go .lane span{left:calc(100% - 40px)}
+.btn{padding:11px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:linear-gradient(#fff,#a0d7e6);color:#061f2e;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.btn:hover{transform:translateY(-2px) scale(1.04)}
+.btn:active{transform:scale(1.08,.88)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 14px}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 44px;max-width:64ch}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--ice);color:#061f2e;font-weight:600;display:grid;place-items:center}
+details{border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:12px;background:var(--panel)}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0}
+footer{padding:28px max(5vw,16px) 48px;color:var(--soft);font-size:14px;text-align:center}
+@media(max-width:860px){.two,.loads{grid-template-columns:minmax(0,1fr)}.files{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);text-align:left}.layers small{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>Cómo está hecho Abyss</h1>
+    <p class="lead">Abyss tiene 2 páginas, 7 archivos de estilo y 7 de código. Esta guía baja por ellos como por un iceberg: arriba lo básico y abajo lo más difícil. Puedes mover y probar cada ejemplo.</p>
+  </div>
+  <div class="berg" aria-label="Índice en forma de iceberg">
+    <svg class="tip" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,60 14,34 30,40 46,2 60,20 72,14 88,42 100,60" fill="#eef9fc"/><polygon points="46,2 60,20 58,60 40,60" fill="#fff"/><polygon points="72,14 88,42 100,60 78,60" fill="#b4d6e2"/><polygon points="0,60 14,34 40,60" fill="#bddce6"/></svg>
+    <ol class="layers" id="layers"></ol>
+  </div>
+</header>
+
+<nav class="nav" id="nav" aria-label="Temas"></nav>
+
+<section class="band" id="mapa" style="background:#2b7894">
+  <div class="wrap">
+    <h2>Cada archivo tiene un solo trabajo</h2>
+    <p class="lead">Separar el código en archivos pequeños hace más fácil encontrar y arreglar cosas. El HTML dice qué hay, el CSS cómo se ve y el JavaScript qué hace.</p>
+    <div class="files">
+      <div class="panel"><h3>Páginas (HTML)</h3><ul id="f-html"></ul></div>
+      <div class="panel"><h3>Estilos (CSS)</h3><ul id="f-css"></ul></div>
+      <div class="panel"><h3>Código (JS)</h3><ul id="f-js"></ul></div>
+    </div>
+    <div class="loads">
+      <div class="panel"><b>index.html carga</b><div class="chips" id="l-home"></div></div>
+      <div class="panel"><b>iceberg.html carga</b><div class="chips" id="l-berg"></div></div>
+    </div>
+    <p class="note" style="margin-top:16px"><b>El orden importa.</b> <code>api.js</code> va primero porque los demás archivos usan su objeto <code>api</code>. Si lo pones al final, el navegador dice que <code>api</code> no existe.</p>
+  </div>
+</section>
+
+<section class="band" id="viaje" style="background:#1f6580">
+  <div class="wrap">
+    <h2>Un dato viaja del navegador a un archivo JSON</h2>
+    <p class="lead">Así viaja un iceberg nuevo cuando tocas "Crear". Los recuadros punteados son el servidor en Java, que hizo tu equipo.</p>
+    <div class="route" id="route-create"></div>
+    <div class="two">
+      <div>
+        <p><code>fetch</code> pide algo al servidor y <code>await</code> espera la respuesta sin congelar la página. Si el servidor responde con error, <code>request</code> lanza un error con el mensaje del servidor, y la página lo muestra.</p>
+        <p class="note warn"><b>Ojo:</b> el servidor guarda en disco cada 30 segundos. Si se apaga de golpe, se pueden perder los últimos cambios.</p>
+        <table><thead><tr><th>Pedido</th><th>Para qué</th></tr></thead><tbody id="routes"></tbody></table>
+      </div>
+      <pre><code>// api.js: todas las pedidas pasan por aquí
+async function request(url, options) {
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+        const data = await response.json().catch(() =&gt; ({}));
+        const error = new Error(data.error || 'El servidor no pudo.');
+        error.status = response.status; // 404 = no existe
+        throw error;
+    }
+
+    return response;
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="dom" style="background:#174f66">
+  <div class="wrap two">
+    <div>
+      <h2>JavaScript construye la página pieza por pieza</h2>
+      <p>Las tarjetas no están escritas en el HTML. <code>app.js</code> las crea cuando llegan los datos: crea una etiqueta, le pone texto y la mete en la lista. Escribe abajo y mira cómo cambia la tarjeta.</p>
+      <div class="demo panel">
+        <label>Título <input type="text" id="d-title" value="Misterios de internet" maxlength="60"></label>
+        <label>Descripción <input type="text" id="d-desc" value="Prueba escribir &lt;b&gt;hola&lt;/b&gt;" maxlength="90"></label>
+        <div class="card" id="d-card"></div>
+      </div>
+      <p class="note" style="margin-top:14px"><b>¿Por qué <code>textContent</code>?</b> Muestra el texto tal cual. Con <code>innerHTML</code>, alguien podría escribir código en un título y tu página lo ejecutaría.</p>
+    </div>
+    <pre><code>// app.js, versión corta de createCard
+function createCard(iceberg) {
+    const card = document.createElement('li');
+    card.className = 'glass card';
+
+    const title = document.createElement('h3');
+    title.textContent = iceberg.title;
+
+    const description = document.createElement('p');
+    description.textContent =
+        iceberg.description || 'Sin descripción';
+
+    card.append(title, description);
+    return card;
+}
+
+// Al llegar los datos, una tarjeta por iceberg
+icebergs.forEach((iceberg) =&gt; {
+    list.append(createCard(iceberg));
+});</code></pre>
+  </div>
+</section>
+
+<section class="band" id="vidrio" style="background:#0d3a50">
+  <div class="wrap two">
+    <div>
+      <h2>El vidrio líquido son cinco capas de CSS</h2>
+      <ol class="steps">
+        <li><b>Fondo casi transparente:</b> un color con <code>rgba</code>; el último número es la transparencia.</li>
+        <li><b>Desenfoque:</b> <code>backdrop-filter: blur()</code> desenfoca lo que hay detrás.</li>
+        <li><b>Orilla clara:</b> un <code>border</code> blanco transparente.</li>
+        <li><b>Brillo interno:</b> una <code>box-shadow</code> con <code>inset</code> arriba.</li>
+        <li><b>Reflejo:</b> <code>ocean.js</code> pasa la posición del mouse a <code>--mouse-x</code> y <code>--mouse-y</code>, y un degradado redondo la sigue.</li>
+      </ol>
+      <p>En Chrome y Edge se suma un filtro SVG que deforma lo de atrás como agua. Mueve los controles:</p>
+    </div>
+    <div class="demo">
+      <div class="stage" id="stage"><div class="glassbox" id="glassbox">Vidrio de prueba</div></div>
+      <div class="panel" style="margin-top:14px">
+        <label>Transparencia <span class="out" id="o-a"></span><input type="range" id="g-a" min="0.05" max="0.9" step="0.05" value="0.35"></label>
+        <label>Desenfoque <span class="out" id="o-b"></span><input type="range" id="g-b" min="0" max="30" step="1" value="12"></label>
+        <label>Brillo de la orilla <span class="out" id="o-c"></span><input type="range" id="g-c" min="0" max="0.9" step="0.05" value="0.45"></label>
+        <label>Esquinas <span class="out" id="o-d"></span><input type="range" id="g-d" min="0" max="60" step="2" value="28"></label>
+      </div>
+      <pre style="margin-top:14px"><code id="g-code"></code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="color" style="background:#092c3e">
+  <div class="wrap two">
+    <div>
+      <h2>El color de cada nivel se calcula, no se escribe</h2>
+      <p>Un iceberg puede tener 2 niveles o 15, así que no podemos escribir un color por nivel. <code>iceberg.js</code> tiene 6 colores de agua y mezcla los dos más cercanos según la profundidad: 0 es la superficie y 1 es el fondo.</p>
+      <label class="demo" style="display:block">Número de niveles <span class="out" id="o-n"></span><input type="range" id="c-n" min="1" max="12" step="1" value="7"></label>
+      <pre><code>function waterColor(amount) {        // de 0 a 1
+    const place = amount * 5;          // 6 colores = 5 saltos
+    const first = Math.min(Math.floor(place), 4);
+    const mix = place - first;         // qué tanto del siguiente
+    // mezcla: inicio + (fin - inicio) × mix
+}</code></pre>
+      <p class="note">Por ejemplo, con 0.5: <code>place</code> es 2.5. Toma el color 2 y el 3 y los mezcla mitad y mitad.</p>
+    </div>
+    <div class="bands" id="bands" aria-label="Colores de los niveles"></div>
+  </div>
+</section>
+
+<section class="band" id="posicion" style="background:#061f2e">
+  <div class="wrap two">
+    <div>
+      <h2>Un truco con <code>translate</code> evita que los puntos se salgan</h2>
+      <p>El servidor guarda la posición como <code>x</code> e <code>y</code>, de 0 a 1. Si solo hacemos <code>left: x × 100%</code>, con x = 1 el punto empieza en la orilla derecha y se sale de la caja.</p>
+      <p>El truco: además se recorre hacia atrás una parte de su propio tamaño, con <code>translate(-x × 100%)</code>. Con x = 0 no se mueve; con x = 1 se recorre todo su ancho y queda pegado por dentro.</p>
+      <p>Arrastra el punto, o selecciónalo con Tab y usa las flechas. Luego quita el truco para ver el problema.</p>
+      <pre><code>.point {
+    left: calc(var(--x) * 100%);
+    top:  calc(var(--y) * 100%);
+    transform: translate(calc(var(--x) * -100%),
+                         calc(var(--y) * -100%));
+}</code></pre>
+    </div>
+    <div class="demo">
+      <div class="field" id="field"><div class="dot" id="dot" tabindex="0" role="slider" aria-label="Punto de prueba">Cicada 3301</div></div>
+      <div class="readout"><div id="r-x"></div><div id="r-y"></div><div id="r-l"></div><div id="r-t"></div></div>
+      <label class="check"><input type="checkbox" id="trick" checked> Usar el truco de translate</label>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="animar" style="background:#041622">
+  <div class="wrap two">
+    <div>
+      <h2>Las animaciones se sienten líquidas por su curva</h2>
+      <p>Una animación <b>lineal</b> va a la misma velocidad todo el tiempo y se siente de robot. La curva <code>cubic-bezier(.34, 1.56, .64, 1)</code> se pasa un poco del final y regresa, como una gota que rebota.</p>
+      <div class="race" id="race">
+        <div class="lane"><span style="transition:left 1.2s linear"></span><small>lineal</small></div>
+        <div class="lane"><span style="transition:left 1.2s ease"></span><small>suave</small></div>
+        <div class="lane"><span style="transition:left 1.2s cubic-bezier(.34,1.56,.64,1)"></span><small>rebote</small></div>
+      </div>
+      <button class="btn" id="race-btn" type="button">Correr</button>
+      <h3>Tres formas de animar</h3>
+      <p><b><code>transition</code>:</b> anima un cambio, como el botón al pasar el mouse.<br><b><code>@keyframes</code>:</b> una animación que se repite sola, como las olas.<br><b>JavaScript:</b> cambia variables de CSS, como el reflejo y el medidor.</p>
+      <p class="note">Abyss anima casi solo <code>transform</code> y <code>opacity</code>, que el navegador mueve sin esfuerzo. Si alguien pidió menos movimiento en su sistema, <code>prefers-reduced-motion</code> lo apaga.</p>
+    </div>
+    <div>
+      <table class="stack"><thead><tr><th>Animación</th><th>Archivo</th><th>Duración</th></tr></thead><tbody id="anims"></tbody></table>
+      <h3>El medidor de profundidad</h3>
+      <p>Al bajar, <code>abyss.js</code> calcula qué parte del iceberg ya pasó, de 0 a 1, y la guarda en <code>--page-depth</code>. Con ese número el medidor se llena, las partículas aparecen y se calcula la profundidad: <code>0.5 × 10,935 m</code> es casi el punto más hondo del mar a la mitad.</p>
+      <pre><code>window.addEventListener('scroll', requestDepthUpdate);
+// requestAnimationFrame calcula una vez por cuadro,
+// no cien veces por segundo</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="guardar" style="background:#020b12">
+  <div class="wrap">
+    <h2>Guardar manda el iceberg completo, siempre</h2>
+    <p class="lead">El servidor solo tiene <code>PUT</code>, que reemplaza todo el iceberg. No hay forma de decirle "cambia solo este punto". Por eso cada cambio sigue estos pasos:</p>
+    <div class="route" id="route-save"></div>
+    <div class="two">
+      <div>
+        <p class="note warn"><b>Si mandas <code>levels: []</code>, borras todos los niveles.</b> Por eso se cambia una copia del iceberg completo y se manda entera.</p>
+        <p><b>Ids:</b> los niveles y puntos nuevos se mandan sin <code>id</code>. El servidor se los pone y responde con el iceberg ya completo, que reemplaza al nuestro.</p>
+        <p><b>Fila de guardado:</b> si arrastras dos puntos muy rápido, el segundo guardado espera al primero. Si no esperara, el primero podría llegar después y borrar el segundo cambio.</p>
+        <p><b>Errores:</b> si falla, la página vuelve a dibujar el iceberg como estaba y muestra un aviso abajo.</p>
+      </div>
+      <pre><code>// editor.js
+function saveChange(change) {
+    const work = saveQueue.then(async () =&gt; {
+        const copy = structuredClone(iceberg); // copia
+        change(copy);                          // cambio
+        iceberg = await api.updateIceberg(iceberg.id, copy);
+        renderIceberg();                       // dibujar
+    });
+
+    saveQueue = work.catch(() =&gt; {}); // un error no detiene la fila
+    return work;
+}
+
+// Ejemplo: renombrar un nivel
+saveChange((copy) =&gt; {
+    findLevel(copy, id).name = 'Deep web';
+});</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="palabras" style="background:#01070c">
+  <div class="wrap">
+    <h2>Palabras que usaste en este proyecto</h2>
+    <table class="stack"><thead><tr><th>Palabra</th><th>Qué es</th><th>Dónde está en Abyss</th></tr></thead><tbody id="words"></tbody></table>
+  </div>
+</section>
+
+<section class="band" id="retos" style="background:#000204">
+  <div class="wrap two">
+    <div>
+      <h2>Retos para practicar</h2>
+      <p>Van de fácil a difícil. Intenta cada uno antes de abrir la pista. Haz un commit antes de empezar, así puedes volver atrás si algo se rompe.</p>
+      <div id="challenges"></div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Lo que falta del lado del servidor</h3>
+      <p class="note warn"><b>Imágenes:</b> los puntos ya pueden mostrar una imagen, pero el servidor todavía no tiene una ruta para subirlas.</p>
+      <p class="note warn"><b>Dos pestañas:</b> si dos personas editan el mismo iceberg a la vez, el último guardado borra los cambios del otro, porque <code>PUT</code> reemplaza todo.</p>
+      <h3>Cómo encontrar errores</h3>
+      <ol class="steps">
+        <li>Presiona <b>F12</b> y abre <b>Console</b>. Los errores de JavaScript salen en rojo con el archivo y la línea.</li>
+        <li>En la pestaña <b>Network</b> ves cada pedido al servidor y su respuesta.</li>
+        <li>Con clic derecho y <b>Inspeccionar</b> ves qué CSS tiene cada cosa, y puedes cambiarlo en vivo para probar.</li>
+        <li>Recarga con <b>Ctrl + F5</b> para que el navegador no use archivos viejos.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>Guía del frontend de Abyss. Los ejemplos de esta página son copias simplificadas del código real.</footer>
+
+<script>
+{
+const sections = [
+  ['mapa', 'Mapa de archivos', 'Superficie', '#2b7894'],
+  ['viaje', 'Viaje de un dato', 'Bajo el agua', '#1f6580'],
+  ['dom', 'Construir con JS', 'Zona fría', '#174f66'],
+  ['vidrio', 'Vidrio líquido', 'Zona turbia', '#0d3a50'],
+  ['color', 'Color por profundidad', 'Zona turbia', '#092c3e'],
+  ['posicion', 'Posición de los puntos', 'Deep web', '#061f2e'],
+  ['animar', 'Animaciones', 'Deep web', '#041622'],
+  ['guardar', 'Guardar cambios', 'Abismo', '#020b12'],
+  ['palabras', 'Palabras clave', 'Abismo', '#01070c'],
+  ['retos', 'Retos', 'Fondo', '#000204']
+];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+// Índice en forma de iceberg
+const layers = document.getElementById('layers');
+const half = [24, 40, 46, 45, 42, 36, 28, 18, 9, 2];
+const left = half.map((h, i) => `${50 - h},${i * 10}`).concat(['50,100']);
+const right = half.map((h, i) => `${50 + h},${i * 10}`).reverse();
+layers.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8f6ff" stop-opacity=".55"/><stop offset="1" stop-color="#d8f6ff" stop-opacity=".06"/></linearGradient></defs><polygon fill="url(#ice)" points="${left.concat(right).join(' ')}"/></svg>`
+  + sections.map(([id, name, zone, bg]) => `<li style="background:${bg}"><small>${esc(zone)}</small><a href="#${id}">${esc(name)}</a></li>`).join('');
+layers.querySelector('svg').style.zIndex = 1;
+layers.querySelectorAll('a').forEach((a) => { a.style.zIndex = 2; });
+document.getElementById('nav').innerHTML = sections.map(([id, name]) => `<a href="#${id}">${esc(name)}</a>`).join('');
+
+// Archivos
+const files = {
+  'f-html': [['index.html', 'Inicio: crear, ver y borrar icebergs.'], ['iceberg.html', 'Un iceberg por dentro: niveles, puntos y edición.']],
+  'f-css': [['styles.css', 'Colores, letras, cielo y mar.'], ['glass.css', 'Vidrio, botones, campos y ventanas.'], ['home.css', 'Tarjetas y mensajes del inicio.'], ['animations.css', 'Olas, burbujas y entrada de paneles.'], ['iceberg.css', 'Hielo, niveles y puntos.'], ['abyss.css', 'Medidor, niebla, siluetas y oscuridad.'], ['editor.css', 'Herramientas de edición y avisos.']],
+  'f-js': [['api.js', 'Habla con el servidor.'], ['dialogs.js', 'La ventana de "¿Borrar?".'], ['app.js', 'Todo lo del inicio.'], ['ocean.js', 'Reflejo, inclinación, burbujas y vidrio líquido.'], ['iceberg.js', 'Dibuja niveles, hielo y puntos.'], ['editor.js', 'Editar, guardar y arrastrar.'], ['abyss.js', 'Medidor, partículas, sombras y luz.']]
+};
+for (const [id, list] of Object.entries(files)) {
+  document.getElementById(id).innerHTML = list.map(([f, d]) => `<li><code>${f}</code>${esc(d)}</li>`).join('');
+}
+const chips = (names) => names.map((n) => `<span>${n}</span>`).join('');
+document.getElementById('l-home').innerHTML = chips(['styles.css', 'glass.css', 'home.css', 'animations.css', 'api.js', 'dialogs.js', 'app.js', 'ocean.js']);
+document.getElementById('l-berg').innerHTML = chips(['styles.css', 'glass.css', 'animations.css', 'iceberg.css', 'abyss.css', 'editor.css', 'api.js', 'dialogs.js', 'iceberg.js', 'editor.js', 'ocean.js', 'abyss.js']);
+
+// Rutas dibujadas como paradas
+const route = (id, stops) => {
+  document.getElementById(id).innerHTML = stops.map(([title, text, server, arrow]) =>
+    `<div class="stop${server ? ' server' : ''}"><b>${esc(title)}</b><span>${esc(text)}</span></div>` + (arrow ? `<div class="arrow">${esc(arrow)}</div>` : '')).join('');
+};
+route('route-create', [
+  ['Formulario', 'index.html: escribes y tocas Crear', false, 'submit'],
+  ['app.js', 'createIceberg lee el título', false, 'llama a api'],
+  ['api.js', 'fetch POST /api/icebergs', false, 'JSON'],
+  ['Controller', 'Java revisa que haya título', true, 'crea'],
+  ['Manager', 'Lo guarda en memoria', true, 'cada 30 s'],
+  ['Archivo', 'data/icebergs/id.json', true, '']
+]);
+route('route-save', [
+  ['Copia', 'structuredClone(iceberg)', false, 'cambia'],
+  ['Cambio', 'Renombrar, mover, borrar…', false, 'PUT completo'],
+  ['Servidor', 'Revisa y pone ids nuevos', true, 'responde'],
+  ['Respuesta', 'Reemplaza al iceberg', false, 'dibuja'],
+  ['Pantalla', 'renderIceberg()', false, '']
+]);
+document.getElementById('routes').innerHTML = [
+  ['GET /api/icebergs', 'Lista del inicio'], ['GET /api/icebergs/{id}', 'Abrir un iceberg'], ['POST /api/icebergs', 'Crear (solo título y descripción)'], ['PUT /api/icebergs/{id}', 'Guardar cualquier cambio'], ['DELETE /api/icebergs/{id}', 'Borrar para siempre']
+].map(([r, d]) => `<tr><td><code>${r}</code></td><td>${d}</td></tr>`).join('');
+
+// Ejemplo: construir una tarjeta
+const dTitle = document.getElementById('d-title');
+const dDesc = document.getElementById('d-desc');
+const dCard = document.getElementById('d-card');
+const buildCard = () => {
+  const h = document.createElement('h4');
+  h.textContent = dTitle.value || 'Sin título';
+  const p = document.createElement('p');
+  p.textContent = dDesc.value || 'Sin descripción';
+  dCard.replaceChildren(h, p);
+};
+dTitle.addEventListener('input', buildCard);
+dDesc.addEventListener('input', buildCard);
+buildCard();
+
+// Ejemplo: vidrio
+const stage = document.getElementById('stage');
+for (let i = 0; i < 14; i++) {
+  const b = document.createElement('i');
+  const s = 14 + ((i * 37) % 46);
+  b.style.cssText = `width:${s}px;height:${s}px;left:${(i * 53) % 95}%;top:${(i * 71) % 85}%`;
+  stage.prepend(b);
+}
+const g = ['a', 'b', 'c', 'd'].map((k) => document.getElementById('g-' + k));
+const drawGlass = () => {
+  const [a, b, c, d] = g.map((x) => Number(x.value));
+  const box = document.getElementById('glassbox');
+  box.style.background = `rgba(6, 31, 46, ${a})`;
+  box.style.backdropFilter = `blur(${b}px) saturate(160%)`;
+  box.style.webkitBackdropFilter = box.style.backdropFilter;
+  box.style.border = `1px solid rgba(255, 255, 255, ${c})`;
+  box.style.borderRadius = `${d}px`;
+  box.style.boxShadow = `0 20px 40px rgba(0,10,20,.35), inset 0 1px 1px rgba(255,255,255,${Math.min(c + 0.2, 1).toFixed(2)})`;
+  document.getElementById('o-a').textContent = a.toFixed(2);
+  document.getElementById('o-b').textContent = b + 'px';
+  document.getElementById('o-c').textContent = c.toFixed(2);
+  document.getElementById('o-d').textContent = d + 'px';
+  document.getElementById('g-code').textContent =
+    `.glass {\n    background: rgba(6, 31, 46, ${a});\n    backdrop-filter: blur(${b}px) saturate(160%);\n    border: 1px solid rgba(255, 255, 255, ${c});\n    border-radius: ${d}px;\n}`;
+};
+g.forEach((x) => x.addEventListener('input', drawGlass));
+drawGlass();
+
+// Ejemplo: color por profundidad (igual que iceberg.js)
+const COLORS = [[77, 157, 181], [31, 101, 128], [13, 58, 80], [6, 31, 46], [2, 11, 18], [0, 2, 4]];
+const water = (amount) => {
+  const place = amount * (COLORS.length - 1);
+  const first = Math.min(Math.floor(place), COLORS.length - 2);
+  const mix = place - first;
+  return COLORS[first].map((v, i) => Math.round(v + (COLORS[first + 1][i] - v) * mix));
+};
+const cn = document.getElementById('c-n');
+const drawBands = () => {
+  const n = Number(cn.value);
+  document.getElementById('o-n').textContent = n;
+  document.getElementById('bands').innerHTML = Array.from({ length: n }, (_, i) => {
+    const top = water(i / n);
+    const bottom = water((i + 1) / n);
+    const depth = n === 1 ? 0 : i / (n - 1);
+    return `<div style="background:linear-gradient(rgb(${top}),rgb(${bottom}))"><span>Nivel ${i + 1}</span><span>${depth.toFixed(2)}</span></div>`;
+  }).join('');
+};
+cn.addEventListener('input', drawBands);
+drawBands();
+
+// Ejemplo: posición con x e y
+const field = document.getElementById('field');
+const dot = document.getElementById('dot');
+const trick = document.getElementById('trick');
+let pos = { x: 0.3, y: 0.4 };
+const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+const placeDot = () => {
+  const tx = trick.checked ? pos.x * -100 : 0;
+  const ty = trick.checked ? pos.y * -100 : 0;
+  dot.style.left = `${pos.x * 100}%`;
+  dot.style.top = `${pos.y * 100}%`;
+  dot.style.transform = `translate(${tx}%, ${ty}%)`;
+  dot.setAttribute('aria-valuetext', `x ${pos.x.toFixed(2)}, y ${pos.y.toFixed(2)}`);
+  document.getElementById('r-x').textContent = `x = ${pos.x.toFixed(2)}`;
+  document.getElementById('r-y').textContent = `y = ${pos.y.toFixed(2)}`;
+  document.getElementById('r-l').textContent = `left: ${Math.round(pos.x * 100)}%`;
+  document.getElementById('r-t').textContent = `translate: ${Math.round(tx)}%`;
+};
+let drag = null;
+dot.addEventListener('pointerdown', (e) => {
+  drag = { mx: e.clientX, my: e.clientY, x: pos.x, y: pos.y };
+  dot.setPointerCapture(e.pointerId);
+});
+dot.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const freeX = trick.checked ? field.clientWidth - dot.offsetWidth : field.clientWidth;
+  const freeY = trick.checked ? field.clientHeight - dot.offsetHeight : field.clientHeight;
+  pos = { x: clamp01(drag.x + (e.clientX - drag.mx) / Math.max(freeX, 1)), y: clamp01(drag.y + (e.clientY - drag.my) / Math.max(freeY, 1)) };
+  placeDot();
+});
+const stop = () => { drag = null; };
+dot.addEventListener('pointerup', stop);
+dot.addEventListener('pointercancel', stop);
+dot.addEventListener('keydown', (e) => {
+  const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  pos = { x: clamp01(pos.x + step[0] * 0.05), y: clamp01(pos.y + step[1] * 0.05) };
+  placeDot();
+});
+trick.addEventListener('change', placeDot);
+placeDot();
+
+// Ejemplo: carrera de curvas
+const race = document.getElementById('race');
+document.getElementById('race-btn').addEventListener('click', () => race.classList.toggle('go'));
+
+// Tablas
+document.getElementById('anims').innerHTML = [
+  ['Olas', 'animations.css', '9 y 14 s'], ['Burbujas', 'animations.css', '8 a 20 s'], ['Entrada de paneles', 'animations.css', '0.8 s'],
+  ['Tarjetas que suben', 'home.css', '0.8 s'], ['Puntos que flotan', 'iceberg.css', '5 a 9 s'], ['Niebla', 'abyss.css', '32 s'],
+  ['Siluetas', 'abyss.css', '40 a 65 s'], ['Ojos rojos', 'abyss.css', '18 s'], ['Partículas', 'abyss.css', '15 a 30 s']
+].map(([a, f, t]) => `<tr><td data-l="Animación">${a}</td><td data-l="Archivo"><code>${f}</code></td><td data-l="Duración">${t}</td></tr>`).join('');
+
+document.getElementById('words').innerHTML = [
+  ['Etiqueta', 'Una pieza de HTML, como <h1> o <button>.', 'index.html'],
+  ['id y class', 'Nombres para encontrar etiquetas. Un id es único; una class se repite.', 'id="iceberg-list", class="glass"'],
+  ['Variable de CSS', 'Un valor con nombre que se reutiliza.', '--deep, --depth, --mouse-x'],
+  ['flex y grid', 'Formas de acomodar cosas en fila o en cuadrícula.', 'formulario y tarjetas'],
+  ['position', 'absolute coloca sobre algo, fixed se queda quieto y sticky se pega al bajar.', 'puntos, medidor, barra'],
+  ['transform', 'Mover, girar o escalar sin cambiar el acomodo.', 'inclinación de tarjetas'],
+  ['transition', 'Hace gradual un cambio de estilo.', 'botón de gota'],
+  ['@keyframes', 'Una animación con pasos.', 'olas, burbujas, ojos'],
+  ['backdrop-filter', 'Desenfoca lo que hay detrás.', 'todo el vidrio'],
+  ['DOM', 'La página como objetos que JavaScript puede cambiar.', 'createElement, append'],
+  ['Evento', 'Algo que pasa: un clic, una tecla, mover el mouse.', 'click, pointermove, scroll'],
+  ['fetch', 'Pedir o mandar datos al servidor.', 'api.js'],
+  ['async y await', 'Esperar una respuesta sin congelar la página.', 'loadIcebergs'],
+  ['Promise', 'Una respuesta que llegará después.', 'confirmDelete'],
+  ['try y catch', 'Intentar algo y atrapar el error si falla.', 'createIceberg'],
+  ['JSON', 'Texto con datos que entienden el navegador y el servidor.', 'data/icebergs/*.json'],
+  ['<dialog>', 'Ventana que aparece encima de la página.', 'borrar, editar, ver punto'],
+  ['structuredClone', 'Hace una copia completa de un objeto.', 'saveChange']
+].map((r) => `<tr>${r.map((c, i) => `<td data-l="${['Palabra', 'Qué es', 'Dónde'][i]}">${i === 2 ? `<code>${esc(c)}</code>` : esc(c)}</td>`).join('')}</tr>`).join('');
+
+document.getElementById('challenges').innerHTML = [
+  ['Cambia el color del mar', 'El color está en dos lugares: --surface en styles.css para el inicio, y WATER_COLORS en iceberg.js para los niveles. Cambia los dos.'],
+  ['Muestra la fecha en cada tarjeta', 'En createCard de app.js, usa new Date(iceberg.createdAt).toLocaleDateString(\'es-MX\') y ponla en un <p> nuevo.'],
+  ['Agrega un buscador al inicio', 'Pon un <input> arriba de la lista. En su evento input, guarda el texto y usa icebergs.filter() antes de crear las tarjetas.'],
+  ['Cuenta los puntos en cada nivel', 'En createLevel de iceberg.js, agrega un <span> con level.points.length junto al nombre.'],
+  ['Permite editar el título del iceberg', 'Usa saveChange((copy) => { copy.title = nuevoTitulo; }). Después de guardar, renderIceberg ya cambia la barra de arriba.']
+].map(([t, h], i) => `<details><summary>${i + 1}. ${esc(t)}</summary><p>${esc(h)}</p></details>`).join('');
+
+// Botón Copiar en cada bloque de código
+document.querySelectorAll('pre').forEach((pre) => {
+  const b = document.createElement('button');
+  b.className = 'copy';
+  b.type = 'button';
+  b.textContent = 'Copiar';
+  b.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(pre.querySelector('code').textContent);
+      b.textContent = 'Copiado';
+    } catch {
+      b.textContent = 'No se pudo';
+    }
+    setTimeout(() => { b.textContent = 'Copiar'; }, 1500);
+  });
+  pre.prepend(b);
+});
+}
+</script>
+</body>
+</html>

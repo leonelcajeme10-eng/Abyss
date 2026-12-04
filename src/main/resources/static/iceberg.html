@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iceberg | Abyss</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@400;600&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/glass.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/iceberg.css">
+    <link rel="stylesheet" href="css/abyss.css">
+    <link rel="stylesheet" href="css/editor.css">
+</head>
+<body class="iceberg-page">
+    <header class="glass top-bar">
+        <a class="glass-button small-button" href="index.html">← Volver</a>
+        <h1 id="iceberg-title">Iceberg</h1>
+        <button id="edit-button" class="glass-button small-button" type="button" aria-pressed="false" hidden>Editar</button>
+    </header>
+
+    <main>
+        <div class="intro">
+            <p id="iceberg-description"></p>
+            <p id="page-status" class="page-status" role="status">Descendiendo…</p>
+        </div>
+
+        <section id="sea" class="sea">
+            <!-- Punta del iceberg, arriba del agua -->
+            <svg class="ice-tip" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+                <polygon points="0,60 14,34 30,40 46,2 60,20 72,14 88,42 100,60" fill="#eef9fc"/>
+                <polygon points="46,2 40,60 14,34 30,40" fill="#cfe8ef"/>
+                <polygon points="46,2 60,20 58,60 40,60" fill="#ffffff"/>
+                <polygon points="60,20 72,14 78,60 58,60" fill="#d9eff5"/>
+                <polygon points="72,14 88,42 100,60 78,60" fill="#b4d6e2"/>
+                <polygon points="0,60 14,34 40,60" fill="#bddce6"/>
+            </svg>
+
+            <div class="waves" aria-hidden="true">
+                <div class="wave wave-back"></div>
+                <div class="wave wave-front"></div>
+            </div>
+
+            <div id="levels"></div>
+
+            <svg id="ice" class="ice" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="bubbles" class="bubbles" aria-hidden="true"></div>
+            <div id="creatures" class="creatures" aria-hidden="true"></div>
+        </section>
+
+        <div id="add-level-bar" class="add-level-bar" hidden>
+            <button id="add-level-button" class="glass-button" type="button">+ Agregar nivel</button>
+        </div>
+    </main>
+
+    <!-- Partículas y medidor: se quedan quietos al bajar -->
+    <div id="snow" class="snow" aria-hidden="true"></div>
+
+    <div id="meter" class="meter" aria-hidden="true" hidden>
+        <div class="meter-tube"><div class="meter-fill"></div></div>
+        <div class="meter-text">
+            <span id="meter-depth">0 m</span>
+            <span id="meter-level"></span>
+        </div>
+    </div>
+
+    <p id="toast" class="toast" role="status"></p>
+
+    <!-- Leer un punto -->
+    <dialog id="point-dialog" class="glass confirm-dialog point-dialog" aria-labelledby="point-title">
+        <p id="point-level" class="point-level"></p>
+        <h2 id="point-title"></h2>
+        <img id="point-image" alt="" hidden>
+        <p id="point-description"></p>
+        <div class="dialog-actions">
+            <button id="point-close" class="glass-button" type="button">Cerrar</button>
+        </div>
+    </dialog>
+
+    <!-- Crear o cambiar un nivel o un punto -->
+    <dialog id="edit-dialog" class="glass confirm-dialog" aria-labelledby="edit-title">
+        <form id="edit-form">
+            <h2 id="edit-title"></h2>
+
+            <label class="field">
+                <span>Nombre</span>
+                <input id="edit-name" class="glass-input" required>
+            </label>
+
+            <label id="edit-description-field" class="field">
+                <span>Descripción</span>
+                <textarea id="edit-description" class="glass-input" rows="5"></textarea>
+            </label>
+
+            <label id="edit-level-field" class="field">
+                <span>Nivel</span>
+                <select id="edit-level" class="glass-input"></select>
+            </label>
+
+            <p id="edit-message" class="form-message" role="alert"></p>
+
+            <div class="dialog-actions">
+                <button id="edit-delete" class="glass-button danger-button" type="button">Borrar</button>
+                <button id="edit-cancel" class="glass-button" type="button">Cancelar</button>
+                <button id="edit-save" class="glass-button">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Confirmar un borrado -->
+    <dialog id="delete-dialog" class="glass confirm-dialog" aria-labelledby="delete-title">
+        <form method="dialog">
+            <h2 id="delete-title"></h2>
+            <p id="delete-message"></p>
+
+            <div class="dialog-actions">
+                <button class="glass-button" value="cancel" autofocus>Cancelar</button>
+                <button class="glass-button danger-button" value="delete">Borrar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="js/api.js"></script>
+    <script src="js/dialogs.js"></script>
+    <script src="js/iceberg.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/ocean.js"></script>
+    <script src="js/abyss.js"></script>
+    <script>loadIceberg();</script>
+</body>
+</html>

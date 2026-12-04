@@ -1,0 +1,172 @@
+.section-title {
+    margin: 64px 0 20px;
+    font-family: var(--font-title);
+    font-size: 2.4rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+/* Cuadrícula de tarjetas */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 40px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Una tarjeta con forma de mini iceberg.
+   La punta mide 90px; el cuerpo se angosta hacia abajo. */
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    min-height: 400px;
+    padding: 112px 14% 64px;
+    border: none;
+    border-radius: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    /* Capas, de arriba hacia abajo:
+       grietas, caras talladas, escarcha, brillo y color del hielo */
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round' vector-effect='non-scaling-stroke'%3E%3Cpath stroke='%231f6580' stroke-opacity='.35' stroke-width='1.2' vector-effect='non-scaling-stroke' d='M7 40L12 50L9 58M12 50L16 53M93 56L89 65L92 73M89 65L85 67'/%3E%3Cpath stroke='%23fff' stroke-width='1' vector-effect='non-scaling-stroke' d='M7.6 39.4L12.6 49.4L9.6 57.4M12.6 49.4L16.6 52.4M93.6 55.4L89.6 64.4L92.6 72.4M89.6 64.4L85.6 66.4'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0,30 40,22 25,55' fill='%23fff' fill-opacity='.45'/%3E%3Cpolygon points='40,22 100,28 70,50' fill='%23fff' fill-opacity='.25'/%3E%3Cpolygon points='25,55 40,22 70,50' fill='%23fff' fill-opacity='.12'/%3E%3Cpolygon points='25,55 70,50 50,85' fill='%234d9db5' fill-opacity='.18'/%3E%3Cpolygon points='70,50 100,45 90,80' fill='%23fff' fill-opacity='.3'/%3E%3Cpolygon points='0,45 25,55 15,85' fill='%231f6580' fill-opacity='.14'/%3E%3Cpolygon points='15,85 50,85 38,100' fill='%23fff' fill-opacity='.2'/%3E%3Cpolygon points='50,85 90,80 65,100' fill='%231f6580' fill-opacity='.18'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 -.45'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 160px 160px,
+        linear-gradient(115deg, transparent 30%, rgba(216, 246, 255, 0.14) 44%, transparent 58%),
+        linear-gradient(
+            to bottom,
+            rgba(143, 207, 226, 0.55) 90px,
+            rgba(77, 157, 181, 0.5) 35%,
+            rgba(31, 101, 128, 0.6) 75%,
+            color-mix(in srgb, rgba(13, 58, 80, 0.75), rgba(2, 11, 18, 0.9) calc(var(--sink, 0) * 100%)) 100%
+        );
+    clip-path: polygon(
+        55% 0, 62% 36px, 68% 28px, 76% 90px,
+        96% 112px, 100% 45%, 97% 68%, 86% 86%, 64% 100%,
+        38% 97%, 15% 88%, 3% 70%, 0 45%, 5% 112px,
+        30% 90px, 40% 40px, 46% 48px
+    );
+    animation: card-in 0.8s ease-out backwards;
+    transform:
+        perspective(900px)
+        rotateX(var(--tilt-x, 0deg))
+        rotateY(var(--tilt-y, 0deg));
+    transition: transform 0.5s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* Punta de hielo y línea del agua */
+.card-water {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 104px;
+    pointer-events: none;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23d8f6ff' stroke-opacity='.8' stroke-width='1.5' vector-effect='non-scaling-stroke' d='M0 10C17 2 33 2 50 10S83 18 100 10'/%3E%3C/svg%3E") 0 80px / 100% 20px no-repeat,
+        linear-gradient(to bottom, #d8f6ff, #8fcfe2 90px, transparent 90px);
+}
+
+.card h3,
+.card p {
+    text-shadow: 0 1px 6px rgba(2, 11, 18, 0.6);
+}
+
+.card h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-title);
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.card p {
+    margin: 0;
+    color: var(--text-soft);
+}
+
+/* Datos al fondo de la tarjeta */
+.card .card-info {
+    margin-top: auto;
+    padding-top: 20px;
+    color: var(--text);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.85rem;
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* La tarjeta sube mientras aparece */
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.card:hover {
+    transform:
+        perspective(900px)
+        rotateX(var(--tilt-x, 0deg))
+        rotateY(var(--tilt-y, 0deg))
+        scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .card:hover {
+        animation: none;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Mensaje sobre las tarjetas */
+.list-status {
+    margin-bottom: 24px;
+    padding: 28px;
+    text-align: center;
+}
+
+.list-status p {
+    margin: 0;
+}
+
+.list-status button {
+    margin-top: 16px;
+}
+
+.list-status.error {
+    border-color: rgba(255, 170, 170, 0.7);
+    background: rgba(90, 26, 26, 0.85);
+}
+
+.list-status.loading p {
+    animation: breathe 1.8s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    50% {
+        opacity: 0.6;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .list-status.loading p {
+        animation: none;
+    }
+}

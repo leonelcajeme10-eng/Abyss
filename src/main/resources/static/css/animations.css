@@ -1,0 +1,115 @@
+/* Olas, justo encima del mar */
+.waves {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% - 1px);
+    left: 0;
+    height: 80px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% + 1200px);
+    height: 80px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80'%3E%3Cpath fill='%234d9db5' d='M0 40C200 0 400 0 600 40S1000 80 1200 40V80H0Z'/%3E%3C/svg%3E") repeat-x;
+    background-size: 1200px 80px;
+    animation: wave-move 9s linear infinite;
+}
+
+.wave-back {
+    opacity: 0.45;
+    animation-duration: 14s;
+    animation-direction: reverse;
+}
+
+@keyframes wave-move {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-1200px);
+    }
+}
+
+/* Burbujas */
+.bubbles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    container-type: size;
+    pointer-events: none;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -40px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 30% 30%,
+        rgba(255, 255, 255, 0.65),
+        rgba(255, 255, 255, 0.06) 55%
+    );
+    animation: bubble-rise linear infinite;
+}
+
+@keyframes bubble-rise {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+
+    15% {
+        opacity: 0.7;
+    }
+
+    80% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--drift), -100cqh);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wave {
+        animation: none;
+    }
+
+    .bubbles {
+        display: none;
+    }
+}
+/* Entrada: los paneles suben y se enfocan */
+.create-form,
+.top-bar {
+    animation: panel-in 0.8s ease-out backwards;
+}
+
+@keyframes panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .create-form,
+    .top-bar {
+        animation: none;
+    }
+}

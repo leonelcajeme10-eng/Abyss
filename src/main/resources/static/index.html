@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Abyss</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@400;600&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/glass.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <header class="hero">
+        <h1>Abyss</h1>
+        <p class="subtitle">¿Qué tan profundo llegas?</p>
+    </header>
+
+    <main>
+        <div class="content">
+            <form id="create-form" class="glass create-form">
+                <label class="field">
+                    <span>Título</span>
+                    <input id="title" class="glass-input" placeholder="Misterios de internet" required>
+                </label>
+
+                <label class="field">
+                    <span>Descripción</span>
+                    <input id="description" class="glass-input" placeholder="De lo conocido a lo oscuro">
+                </label>
+
+                <button class="glass-button">Crear</button>
+                <p id="form-message" class="form-message" role="alert"></p>
+            </form>
+        </div>
+
+        <section class="sea">
+            <div class="waves" aria-hidden="true">
+                <div class="wave wave-back"></div>
+                <div class="wave wave-front"></div>
+            </div>
+
+            <div id="bubbles" class="bubbles" aria-hidden="true"></div>
+
+            <div class="content sea-content">
+                <h2 class="section-title">Tus icebergs</h2>
+                <div id="list-status" class="glass list-status" hidden>
+                    <p id="status-text" role="status"></p>
+                    <button id="retry-button" class="glass-button small-button" type="button" hidden>Reintentar</button>
+                </div>
+                <ul id="iceberg-list" class="card-grid"></ul>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="delete-dialog" class="glass confirm-dialog" aria-labelledby="delete-title">
+        <form method="dialog">
+            <h2 id="delete-title">¿Borrar este iceberg?</h2>
+            <p id="delete-message"></p>
+
+            <div class="dialog-actions">
+                <button class="glass-button" value="cancel" autofocus>Cancelar</button>
+                <button class="glass-button danger-button" value="delete">Borrar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="js/api.js"></script>
+    <script src="js/dialogs.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/ocean.js"></script>
+</body>
+</html>
