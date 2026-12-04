@@ -91,9 +91,17 @@ function createCard(iceberg, index) {
     openLink.textContent = 'Abrir';
     openLink.setAttribute('aria-label', `Abrir ${iceberg.title}`);
 
+    // Botón de exportar (la función está en transfer.js)
+    const exportButton = document.createElement('button');
+    exportButton.type = 'button';
+    exportButton.className = 'glass-button small-button';
+    exportButton.textContent = 'Exportar';
+    exportButton.setAttribute('aria-label', `Exportar ${iceberg.title}`);
+    exportButton.addEventListener('click', () => exportIceberg(iceberg));
+
     const actions = document.createElement('div');
     actions.className = 'card-actions';
-    actions.append(openLink, deleteButton);
+    actions.append(openLink, exportButton, deleteButton);
 
     card.append(water, title, description, info, actions);
     return card;
@@ -135,8 +143,9 @@ async function createIceberg(event) {
     event.preventDefault();
 
     const form = event.currentTarget;
-    const button = form.querySelector('button');
+    const button = document.getElementById('create-button');
     const message = document.getElementById('form-message');
+    message.classList.remove('ok');
     const body = {
         title: document.getElementById('title').value.trim(),
         description: document.getElementById('description').value.trim()

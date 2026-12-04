@@ -30,7 +30,9 @@
                     <input id="description" class="glass-input" placeholder="De lo conocido a lo oscuro">
                 </label>
 
-                <button class="glass-button">Crear</button>
+                <button id="create-button" class="glass-button">Crear</button>
+                <button id="import-button" class="glass-button import-button" type="button">Importar</button>
+                <input id="import-file" type="file" accept=".json,application/json" hidden>
                 <p id="form-message" class="form-message" role="alert"></p>
             </form>
         </div>
@@ -69,6 +71,7 @@
     <script src="js/api.js"></script>
     <script src="js/dialogs.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/transfer.js"></script>
     <script src="js/ocean.js"></script>
 </body>
 </html>
