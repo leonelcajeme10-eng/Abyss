@@ -48,6 +48,14 @@ async function deleteIceberg(iceberg, button) {
 function createCard(iceberg, index) {
     const card = document.createElement('li');
     card.className = 'glass card';
+
+    // Más niveles = parte de abajo más oscura (0 a 1)
+    card.style.setProperty('--sink',Math.min(iceberg.levels.length / 8, 1));
+
+    // Punta de hielo y línea del agua (solo adorno)
+    const water = document.createElement('div');
+    water.className = 'card-water';
+    water.setAttribute('aria-hidden', 'true');
     card.style.animationDelay = `${Math.min(index * 0.1, 0.8)}s`;
 
     const title = document.createElement('h3');
@@ -87,7 +95,7 @@ function createCard(iceberg, index) {
     actions.className = 'card-actions';
     actions.append(openLink, deleteButton);
 
-    card.append(title, description, info, actions);
+    card.append(water, title, description, info, actions);
     return card;
 }
 
