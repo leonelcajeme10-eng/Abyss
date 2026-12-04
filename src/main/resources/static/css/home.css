@@ -1,0 +1,127 @@
+.section-title {
+    margin: 64px 0 20px;
+    font-family: var(--font-title);
+    font-size: 2.4rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+/* Cuadrícula de tarjetas */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Una tarjeta */
+.card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 220px;
+    padding: 24px;
+    overflow-wrap: anywhere;
+    animation: card-in 0.8s ease-out backwards;
+    transform:
+        perspective(900px)
+        rotateX(var(--tilt-x, 0deg))
+        rotateY(var(--tilt-y, 0deg));
+    transition: transform 0.5s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.card h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-title);
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.card p {
+    margin: 0;
+    color: var(--text-soft);
+}
+
+/* Datos al fondo de la tarjeta */
+.card .card-info {
+    margin-top: auto;
+    padding-top: 20px;
+    color: var(--text);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.85rem;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* La tarjeta sube mientras aparece */
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.card:hover {
+    transform:
+        perspective(900px)
+        rotateX(var(--tilt-x, 0deg))
+        rotateY(var(--tilt-y, 0deg))
+        scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .card:hover {
+        animation: none;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Mensaje sobre las tarjetas */
+.list-status {
+    margin-bottom: 24px;
+    padding: 28px;
+    text-align: center;
+}
+
+.list-status p {
+    margin: 0;
+}
+
+.list-status button {
+    margin-top: 16px;
+}
+
+.list-status.error {
+    border-color: rgba(255, 170, 170, 0.7);
+    background: rgba(90, 26, 26, 0.85);
+}
+
+.list-status.loading p {
+    animation: breathe 1.8s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    50% {
+        opacity: 0.6;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .list-status.loading p {
+        animation: none;
+    }
+}
